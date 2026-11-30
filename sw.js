@@ -3,7 +3,7 @@
    김만민 건축사 — 대성건축사사무소
    ══════════════════════════════════════════════════════ */
 
-const CACHE_VERSION = 'manmin-v3.50';   /* 2026-11-30 53 대지분석 신규 카드 A-16 · SITE-ANALYSIS 시리즈 · 건축 포털 1.0.46(15종) · 도구 38종 · 설치안내 공유판(§25-6-128) (종전 v3.49) */
+const CACHE_VERSION = 'manmin-v3.51';   /* 2026-12-01 AI 오디오 해설 3사이클 — 하단 유튜브 기계 우수 · 소방 제연 · 건축 일조 교체 · 구조 포털 추가(§25-6-130) */
 /* §17-1 — 같은 origin(manminkim-eng.github.io)에 40여 개 도구 캐시가 있다. 홈페이지 캐시명은 manmin-v<숫자> 계열만이다
    (manmin-hub- · manmin-mech-portal- · manmin-arch-portal- 등 다른 도구 접두어는 제외) */
 const mmOwn = (k) => /^manmin-v\d/.test(k);
