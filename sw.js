@@ -3,7 +3,7 @@
    김만민 건축사 — 대성건축사사무소
    ══════════════════════════════════════════════════════ */
 
-const CACHE_VERSION = 'manmin-v3.51';   /* 2026-12-01 AI 오디오 해설 3사이클 — 하단 유튜브 기계 우수 · 소방 제연 · 건축 일조 교체 · 구조 포털 추가(§25-6-130) */
+const CACHE_VERSION = 'manmin-v3.52';   /* 2026-12-02 AI 오디오 해설 4사이클 — 하단 유튜브 기계⑧ 부하계산 · 소방⑩ 비상발전기 · 구조① 내진 · 건축④ 열관류율 교체(§25-6-131) */
 /* §17-1 — 같은 origin(manminkim-eng.github.io)에 40여 개 도구 캐시가 있다. 홈페이지 캐시명은 manmin-v<숫자> 계열만이다
    (manmin-hub- · manmin-mech-portal- · manmin-arch-portal- 등 다른 도구 접두어는 제외) */
 const mmOwn = (k) => /^manmin-v\d/.test(k);
