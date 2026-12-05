@@ -2,7 +2,7 @@
 
 > **김만민 건축사 — 대성건축사사무소**
 > PWA 앱 이름: **MANMIN** · 배포: <https://manminkim-eng.github.io/KIMMANMIN/>
-> 최종 갱신 2026-07-15 · 관리대장: `만민 홈페이지 및 웹개발 통합관리/outputs/reports/만민_WAP_통합관리대장.html` (WAP no.00)
+> 최종 갱신 2026-12-05 (v3.61) · 관리대장: `만민 홈페이지 및 웹개발 통합관리/outputs/reports/만민_WAP_통합관리대장.html` (WAP no.00)
 
 ---
 

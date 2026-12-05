@@ -1,7 +1,6 @@
 {
   "name": "MANMIN",
   "short_name": "MANMIN",
-  "version": "2.0",
   "description": "김만민 건축사 — 건축·기계설비·소방·토목 복합 기술역량 포탈 [MANMIN-Ver2.0]",
   "start_url": "./index.html",
   "display": "standalone",
@@ -71,17 +70,17 @@
   ],
   "shortcuts": [
     {
-      "name": "소방 펌프 계산",
+      "name": "소방 계산",
       "short_name": "소방계산",
-      "description": "소방 펌프 용량 계산기 바로가기",
-      "url": "./index.html#fire",
+      "description": "소방 계산서 통합 포털 바로가기",
+      "url": "./index.html#card-portal",
       "icons": [{ "src": "icons/icon-96x96.png", "sizes": "96x96" }]
     },
     {
       "name": "기술자격",
       "short_name": "자격증",
       "description": "자격증 및 위촉장 보기",
-      "url": "./index.html#credentials",
+      "url": "./index.html#licenses",
       "icons": [{ "src": "icons/icon-96x96.png", "sizes": "96x96" }]
     }
   ]
