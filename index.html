@@ -2209,7 +2209,7 @@ a:hover>.btn-arw,button:hover>.btn-arw{transform:translateX(4px)}
 }
 
 </style>
-<!-- ══ MM-PRINT 홈피판 v1.2 (2026-11-11 · 포트폴리오 PDF A4 고밀도 배치 · 소개 섹션 새 쪽 — 데스크톱 열 수 · 개발웹 카드 좌우 배치 · 유튜브 3열 전문) — 인쇄 전용, 화면 영향 없음 ══ -->
+<!-- ══ MM-PRINT 홈피판 v1.3 (2026-12-05 · P4 본문 글꼴 시스템 TrueType 고정 · 최소 글자 약 6.7pt · 공종 머리 쪽 끝 홀로 남음 방지 / v1.2 2026-11-11 · 포트폴리오 PDF A4 고밀도 배치 · 소개 섹션 새 쪽 — 데스크톱 열 수 · 개발웹 카드 좌우 배치 · 유튜브 3열 전문) — 인쇄 전용, 화면 영향 없음 ══ -->
 <style id="mm-print-hp">
 @media print{
   @page{ size:A4 portrait; margin:10mm 9mm 13mm 9mm; background:#0c1120;
@@ -2281,6 +2281,18 @@ a:hover>.btn-arw,button:hover>.btn-arw{transform:translateX(4px)}
   #youtube .ytbody{ padding:10px 12px !important; }
   #youtube .yt-meta{ padding-top:6px !important; }
   #youtube .yt-desc, #youtube .yt-desc.mm-clamp{ display:block !important; -webkit-line-clamp:unset !important; overflow:visible !important; line-height:1.55 !important; }
+
+  /* P4 (v1.3 · 2026-12-05 §25-6-142) 인쇄 결함만 — 색 · 카드 디자인 그대로
+     ① 본문 글꼴: Noto Sans KR 가변 웹글꼴이 PDF에서 Type3(흐린 글꼴)로 들어감 → 인쇄에서만 시스템 TrueType 고정 */
+  :root{ --f-kr:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif !important; --f-serif:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif !important; }
+  body{ font-family:var(--f-kr) !important; }
+  /* ② 최소 글자: .5 ~ .63rem 클래스(13.5px 바탕에서 5.9 ~ 6.4pt) → .66rem(약 6.7pt) */
+  .co-badge, .lic-item .lic-zoom, .wc .wtag, .adv-item-hint, .yt-cat-soon, .adv-item-period, .arc-stat-l, .cm-proj-id, .hub-tag, .wtag, .wthumb-id,
+  .adv-cert-btn, .adv-item-en, .arc-en, .cm-proj-badge, .cm-tag, .foot-l, .foot-r, .logo-en, .spec-k, .wlink, .wthumb-badge, .yt-cat-en, .yt-dur, .yt-views,
+  .cinfo-key, .cm-istat-l, .cm-proj-en, .foot-ver, .lic-core-s, .lic-en, .wc .wcard-gh-btn, .wc .wcard-yt-btn, .wc .wcard-manual-btn,
+  [style*="font-size:.6rem"], [style*="font-size:.62rem"]{ font-size:.66rem !important; }
+  /* ③ 공종 머리가 쪽 끝에 홀로 남지 않게 */
+  .hub-category > div:first-child, .yt-grid > div[style*="grid-column:1/-1"]{ break-after:avoid !important; page-break-after:avoid !important; break-inside:avoid !important; }
 }
 </style>
 <script id="mm-print-hp-name">
