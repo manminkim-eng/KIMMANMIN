@@ -2209,7 +2209,7 @@ a:hover>.btn-arw,button:hover>.btn-arw{transform:translateX(4px)}
 }
 
 </style>
-<!-- ══ MM-PRINT 홈피판 v1.3 (2026-12-05 · P4 본문 글꼴 시스템 TrueType 고정 · 최소 글자 약 6.7pt · 공종 머리 쪽 끝 홀로 남음 방지 / v1.2 2026-11-11 · 포트폴리오 PDF A4 고밀도 배치 · 소개 섹션 새 쪽 — 데스크톱 열 수 · 개발웹 카드 좌우 배치 · 유튜브 3열 전문) — 인쇄 전용, 화면 영향 없음 ══ -->
+<!-- ══ MM-PRINT 홈피판 v1.4 (2026-12-05 · 유튜브 공종 머리 새 쪽 — 카드 잘림 해소 / v1.3 2026-12-05 · P4 본문 글꼴 시스템 TrueType 고정 · 최소 글자 약 6.7pt · 공종 머리 쪽 끝 홀로 남음 방지 / v1.2 2026-11-11 · 포트폴리오 PDF A4 고밀도 배치 · 소개 섹션 새 쪽 — 데스크톱 열 수 · 개발웹 카드 좌우 배치 · 유튜브 3열 전문) — 인쇄 전용, 화면 영향 없음 ══ -->
 <style id="mm-print-hp">
 @media print{
   @page{ size:A4 portrait; margin:10mm 9mm 13mm 9mm; background:#0c1120;
@@ -2293,6 +2293,8 @@ a:hover>.btn-arw,button:hover>.btn-arw{transform:translateX(4px)}
   [style*="font-size:.6rem"], [style*="font-size:.62rem"]{ font-size:.66rem !important; }
   /* ③ 공종 머리가 쪽 끝에 홀로 남지 않게 */
   .hub-category > div:first-child, .yt-grid > div[style*="grid-column:1/-1"]{ break-after:avoid !important; page-break-after:avoid !important; break-inside:avoid !important; }
+  /* ④ (v1.4 · 2026-12-05 §25-6-148) 유튜브 공종 머리(구조 · 기계 · 소방 · 토목)는 새 쪽에서 시작 — ③ 머리 붙이기가 카드 통째 유지와 부딪쳐 Chrome이 카드를 두 쪽으로 자르던 결함(47 · 50 · 53쪽) */
+  .yt-grid > div[style*="grid-column:1/-1"]:not(:first-child){ break-before:page !important; page-break-before:always !important; }
 }
 </style>
 <script id="mm-print-hp-name">

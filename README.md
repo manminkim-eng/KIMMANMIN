@@ -2,7 +2,7 @@
 
 > **김만민 건축사 — 대성건축사사무소**
 > PWA 앱 이름: **MANMIN** · 배포: <https://manminkim-eng.github.io/KIMMANMIN/>
-> 최종 갱신 2026-12-05 (v3.63) · 관리대장: `만민 홈페이지 및 웹개발 통합관리/outputs/reports/만민_WAP_통합관리대장.html` (WAP no.00)
+> 최종 갱신 2026-12-05 (v3.64) · 관리대장: `만민 홈페이지 및 웹개발 통합관리/outputs/reports/만민_WAP_통합관리대장.html` (WAP no.00)
 
 ---
 
@@ -33,7 +33,7 @@ KIMMANMIN/                      ← 저장소 root = 배포 root
 │
 ├── index.html                  메인 (6,815줄 단일 파일 · WebP 참조 · lazy loading)
 ├── manifest.json               PWA 매니페스트 (version 필드 없음 · 판은 sw.js 캐시명)
-├── sw.js                       서비스 워커 (CACHE_VERSION: manmin-v3.63)
+├── sw.js                       서비스 워커 (CACHE_VERSION: manmin-v3.64)
 ├── offline.html                오프라인 fallback
 ├── favicon.ico                 파비콘
 ├── .nojekyll                   Jekyll 비활성화
