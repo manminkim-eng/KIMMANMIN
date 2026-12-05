@@ -32,8 +32,8 @@
 KIMMANMIN/                      ← 저장소 root = 배포 root
 │
 ├── index.html                  메인 (6,815줄 단일 파일 · WebP 참조 · lazy loading)
-├── manifest.json               PWA 매니페스트 (version 2.0)
-├── sw.js                       서비스 워커 (CACHE_VERSION: manmin-v2.0)
+├── manifest.json               PWA 매니페스트 (version 필드 없음 · 판은 sw.js 캐시명)
+├── sw.js                       서비스 워커 (CACHE_VERSION: manmin-v3.61)
 ├── offline.html                오프라인 fallback
 ├── favicon.ico                 파비콘
 ├── .nojekyll                   Jekyll 비활성화
