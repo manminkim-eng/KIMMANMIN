@@ -3,7 +3,7 @@
    김만민 건축사 — 대성건축사사무소
    ══════════════════════════════════════════════════════ */
 
-const CACHE_VERSION = 'manmin-v3.88';   /* 2026-12-13 토목배관 v6.1.11(다중구간 요약 판정 문구) — 웹 카드 판 배지 1장 */
+const CACHE_VERSION = 'manmin-v3.89';   /* 2026-12-13 인쇄 기호 복원(46 · 52 · 54 · 56) · 산출서 4종 바닥글 삭제 · 34 안내 창 가운데 — 웹 카드 판 배지 9장 */
 /* §17-1 — 같은 origin(manminkim-eng.github.io)에 40여 개 도구 캐시가 있다. 홈페이지 캐시명은 manmin-v<숫자> 계열만이다
    (manmin-hub- · manmin-mech-portal- · manmin-arch-portal- 등 다른 도구 접두어는 제외) */
 const mmOwn = (k) => /^manmin-v\d/.test(k);
