@@ -3,7 +3,7 @@
    김만민 건축사 — 대성건축사사무소
    ══════════════════════════════════════════════════════ */
 
-const CACHE_VERSION = 'manmin-v3.82';   /* 2026-12-11 인쇄 4건(소방 9종 공사명 띠 용지 폭 · 34 머리 줄 · 48 서명 · 54 유사 사례) — 웹 카드 판 배지 12장 */
+const CACHE_VERSION = 'manmin-v3.83';   /* 2026-12-13 소방 4종 화면 카드 삭제(02 · 03 · 04 v6.1.11 · 09 v6.1.14) — 웹 카드 판 배지 4장 */
 /* §17-1 — 같은 origin(manminkim-eng.github.io)에 40여 개 도구 캐시가 있다. 홈페이지 캐시명은 manmin-v<숫자> 계열만이다
    (manmin-hub- · manmin-mech-portal- · manmin-arch-portal- 등 다른 도구 접두어는 제외) */
 const mmOwn = (k) => /^manmin-v\d/.test(k);
