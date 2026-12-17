@@ -4322,11 +4322,11 @@ window.addEventListener('afterprint',function(){if(t0!==null){document.title=t0;
               <span class="wtag live">● GITHUB LIVE</span>
             </div>
             <h3 class="wtitle" style="font-size:1.18rem;">개략공사비 — MANMIN Ver6.1</h3>
-            <p class="wdesc" style="max-width:680px;margin-top:6px;">공공건축 사업계획서의 공사비 초안을 잡는 계획 단계 검토 도구 — 용도(조달청 공사유형) · 연면적 · 구조 · 층수 · 시 · 도 · 공사 구분을 넣으면 조달청 공공건축물 공사비 실적 1,226건(2015 ~ 2025년 발주)에서 같은 유형 · 비슷한 규모 사례를 골라 건설공사비지수로 기준 시점에 환산하고, ㎡당 25 · 50 · 75 % 값으로 개략공사비 범위를 냅니다. 표본이 적거나 실적 규모 밖이면 「참고 약함 · 외삽」으로 표시하고, 공종 7종 배분 · 서울시 공공건축물 공사비 가이드(2024) 대조 · 연면적이 가까운 유사 사례 · 별도 계상 항목(설계 · 감리 · 부담금 등)을 함께 보여 줍니다. 필요하면 「총사업비」를 켜서 용지비 · 공사비 · 설계비 · 감리비 · 부대비를 비목별 금액 · 미정 · 해당 없음으로 더하고 재원 구성과 견준 뒤(건축기획 업무 수행지침 제9조 기준), A4 개략공사비 검토서 · JPG · 표본 CSV로 저장합니다. 웹도구는 허가받은 이용자 전용(비밀번호)이며, 사용자 매뉴얼은 누구나 볼 수 있습니다.</p>
+            <p class="wdesc" style="max-width:680px;margin-top:6px;">공공건축 사업계획서의 공사비 초안을 잡는 계획 단계 검토 도구 — 용도(조달청 공사유형) · 연면적 · 구조 · 층수 · 시 · 도 · 공사 구분을 넣으면 조달청 공공건축물 공사비 실적 1,226건(2015 ~ 2025년 발주)에서 같은 유형 · 비슷한 규모 사례를 골라 건설공사비지수로 기준 시점에 환산하고, ㎡당 25 · 50 · 75 % 값으로 개략공사비 범위를 냅니다. ㎡당 공사비 옆에 평당(만원/평, 참고용 환산값)을 함께 보여 줍니다. 표본이 적거나 실적 규모 밖이면 「참고 약함 · 외삽」으로 표시하고, 공종 7종 배분 · 서울시 공공건축물 공사비 가이드(2024) 대조 · 연면적이 가까운 유사 사례 · 별도 계상 항목(설계 · 감리 · 부담금 등)을 함께 보여 줍니다. 필요하면 「총사업비」를 켜서 용지비 · 공사비 · 설계비 · 감리비 · 부대비를 비목별 금액 · 미정 · 해당 없음으로 더하고 재원 구성과 견준 뒤(건축기획 업무 수행지침 제9조 기준), A4 개략공사비 검토서 · JPG · 표본 CSV로 저장합니다. 웹도구는 허가받은 이용자 전용(비밀번호)이며, 사용자 매뉴얼은 누구나 볼 수 있습니다.</p>
             <!-- 핵심 공식 -->
             <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;">
               <div style="padding:6px 12px;background:var(--bg-deep);border-left:2px solid #d8ac50;font-family:var(--f-mono);font-size:.68rem;color:#d8ac50;">용도 · 연면적 → 표본 선택 → 건설공사비지수 환산 → ㎡당 25 · 50 · 75 % × 연면적 → A4 검토서</div>
-              <div style="padding:6px 12px;background:var(--bg-deep);border-left:2px solid var(--gold);font-family:var(--f-mono);font-size:.71rem;color:var(--gold-lt);">예제 S1 일반청사 3,000㎡ · 표본 105건 → 109.6억 원(98.7 ~ 122.0억)</div>
+              <div style="padding:6px 12px;background:var(--bg-deep);border-left:2px solid var(--gold);font-family:var(--f-mono);font-size:.71rem;color:var(--gold-lt);">예제 S1 일반청사 3,000㎡ · 표본 105건 → ㎡당 3,653천원(약 1,208만원/평) · 109.6억 원(98.7 ~ 122.0억)</div>
             </div>
           </div>
           <!-- 버튼 그룹 -->
@@ -4360,15 +4360,15 @@ window.addEventListener('afterprint',function(){if(t0!==null){document.title=t0;
             <div style="border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--bg-deep);position:relative;cursor:pointer;"
                  onclick="openWcImg('./images/개략공사비.webp', '개략공사비', 'https://manminkim-eng.github.io/Construction-Cost/')">
               <img src="./images/개략공사비.webp"
-                   alt="개략공사비 전체 화면 — MANMIN Ver6.1.10"
+                   alt="개략공사비 전체 화면 — MANMIN Ver6.1.11"
                    style="width:100%;height:auto;display:block;object-fit:cover;transition:transform .3s;"
                    onmouseover="this.style.transform='scale(1.02)'"
                    onmouseout="this.style.transform='scale(1)'" loading="lazy" decoding="async" width="1800" height="1125"/>
               <div style="position:absolute;top:8px;right:8px;font-family:var(--f-mono);font-size:.58rem;
                           background:rgba(9,13,24,.85);color:#d8ac50;border:1px solid rgba(216,172,80,.3);
-                          padding:2px 7px;letter-spacing:.06em;">Ver 6.1.10</div>
+                          padding:2px 7px;letter-spacing:.06em;">Ver 6.1.11</div>
             </div>
-            <p style="font-size:.82rem;color:var(--t-sub);line-height:1.72;">조건 입력 · 산정 화면 — 매뉴얼 예제 S1(일반청사 · 연면적 3,000㎡ · 철근콘크리트조 · 지상 4층 / 지하 1층 · 전북 · 신축 · 기준 시점 2026.09)을 넣은 상태. 상단 요약 띠에 용도 · 연면적 · ㎡당 공사비 · 개략공사비 · 표본 건수를, 결과 띠에 중앙값과 범위를 보여 주고, 사업 조건 · 기준 시점 · 표본 조건 · 산정 결과(25 · 50 · 75 % · 표본 분포)를 한 화면에서 이어 봅니다.</p>
+            <p style="font-size:.82rem;color:var(--t-sub);line-height:1.72;">조건 입력 · 산정 화면 — 매뉴얼 예제 S1(일반청사 · 연면적 3,000㎡ · 철근콘크리트조 · 지상 4층 / 지하 1층 · 전북 · 신축 · 기준 시점 2026.09)을 넣은 상태. 상단 요약 띠에 용도 · 연면적 · ㎡당(평당) 공사비 · 개략공사비 · 표본 건수를, 결과 띠에 중앙값과 범위를 보여 주고, 사업 조건 · 기준 시점 · 표본 조건 · 산정 결과(25 · 50 · 75 % · 표본 분포)를 한 화면에서 이어 봅니다.</p>
           </div>
         </div>
 
