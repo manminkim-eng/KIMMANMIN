@@ -3,7 +3,7 @@
    김만민 건축사 — 대성건축사사무소
    ══════════════════════════════════════════════════════ */
 
-const CACHE_VERSION = 'manmin-v4.16';   /* 2026-12-18 5종 MM-FLOW v1.4 판 배지(36 · 40 · 43 · 44 · 49, §25-6-217) */
+const CACHE_VERSION = 'manmin-v4.17';   /* 2026-12-18 27 부하계산 6.1.15 · 31 열관류율 6.1.16 판 배지(열관류율 받기 정정, §25-6-219) */
 /* §17-1 — 같은 origin(manminkim-eng.github.io)에 40여 개 도구 캐시가 있다. 홈페이지 캐시명은 manmin-v<숫자> 계열만이다
    (manmin-hub- · manmin-mech-portal- · manmin-arch-portal- 등 다른 도구 접두어는 제외) */
 const mmOwn = (k) => /^manmin-v\d/.test(k);
