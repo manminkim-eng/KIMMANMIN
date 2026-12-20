@@ -3,7 +3,7 @@
    김만민 건축사 — 대성건축사사무소
    ══════════════════════════════════════════════════════ */
 
-const CACHE_VERSION = 'manmin-v4.20';   /* 2026-12-20 웹 카드 41장 판 배지 — 입력값 저장 · 불러오기 · 초기화 MM-SAVE v1.1 41종 · 46 안내 통합 v6.1.14(§25-6-221 · 222) */
+const CACHE_VERSION = 'manmin-v4.21';   /* 2026-12-20 웹 카드 11장 판 배지 — 손 입력 글 A4 · 결과표 이스케이프 E1 · E2(09 · 20 · 22 · 23 · 24 · 25 · 26 · 34 · 39 · 50 · 51, §25-6-223) */
 /* §17-1 — 같은 origin(manminkim-eng.github.io)에 40여 개 도구 캐시가 있다. 홈페이지 캐시명은 manmin-v<숫자> 계열만이다
    (manmin-hub- · manmin-mech-portal- · manmin-arch-portal- 등 다른 도구 접두어는 제외) */
 const mmOwn = (k) => /^manmin-v\d/.test(k);
