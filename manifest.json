@@ -1,7 +1,7 @@
 {
   "name": "MANMIN",
   "short_name": "MANMIN",
-  "description": "김만민 건축사 — 건축·기계설비·소방·토목 복합 기술역량 포털 [MANMIN-Ver5.0]",
+  "description": "김만민 건축사 — 건축·기계설비·소방·토목 복합 기술역량 포털 [MANMIN-Ver3.0]",
   "start_url": "./index.html",
   "display": "standalone",
   "orientation": "any",
