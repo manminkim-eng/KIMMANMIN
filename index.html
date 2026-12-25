@@ -159,11 +159,8 @@ sub,sup{font-size:12px;line-height:0}.ch{margin-top:26px;color:var(--sub);font-s
 .contact-action-row>.card-btn{background:var(--ink);color:#fff}.cinfo-val a{color:var(--link);text-decoration:underline;text-underline-offset:3px}
 /* ══ 휴대폰 글씨 — 위 규칙의 13 · 14 · 15px 를 한 단계(1px) 크게, 도구 이름 17px, 설명 글 색 진하게. 위에서 크기를 바꾸면 여기도 맞출 것 ══ */
 @media screen and (max-width:760px){:root{--sub:#3b4569}.list b{font-size:17px}.who span,.stat-lbl{font-size:15px}.spec-row{font-size:16px}.spec-k,.sec-eyebrow,.contact-pre{font-size:15px}.bar button{font-size:16px}.bar em{font-size:15px}.no{font-size:14px}.de,.go{font-size:15px}[open]>summary .tg{font-size:14px}.ser .sec-sub{font-size:16px}.wtag,.cm-tag,.chips span{font-size:14px}.wdesc{font-size:16px}.f,.wfoot,.wcard-btn-group a{font-size:15px}.v h3{font-size:16px}.vids summary,.yt-desc,.yt-cat,.yt-meta{font-size:15px}.exp-icon,.exp-tag{font-size:14px}.exp-body{font-size:16px}.scope-en,.cm-proj-en,.cm-proj-id,.cm-proj-badge,.lic-en,.adv-item-en,.adv-region-en,.arc-en,.cm-intro-label{font-size:14px}.scope-desc{font-size:16px}.cm-istat-l{font-size:15px}.cm-proj-desc,.cm-proj-list li{font-size:16px}.lic-core-s,.lic-zoom,.adv-item-hint,.lic-sp-sub,.lic-special button,.adv-cert-btn{font-size:15px}.arc-card .arc-en,.arc-stat-l{font-size:14px}.arc-desc,.arc-go{font-size:16px}.adv-item-meta,.profile-pos{font-size:15px}.profile-row,.comp-d{font-size:16px}.bs-step,.cinfo-key{font-size:15px}.contact-action-row>*,.btn-naver-blog{font-size:16px}.ccard>div,.lic-modal-footer,.series{font-size:15px}.cm-cap{font-size:16px}.v h3,.scope-desc,.wc>div>div:last-child{font-size:15px}.brand-story{font-size:16px}.wcm-footer{font-size:15px}.bs-foot,.ch{font-size:16px}.bs-fk{font-size:15px}.cinfo-grid{grid-template-columns:auto 1fr;gap:12px 20px}}
-/* ══ 인쇄(PDF 출력) — A4 세로 · 흰 바탕 · 접힌 카드는 site.js 가 모두 펼침 ══ */
+/* ══ 인쇄(PDF 출력) — 흰 바탕 · 용지(@page)는 아래 #mm-page, 구간 · 방향은 「구간 고르기」 스크립트가 정함 ══ */
 @media print{
-  @page{size:A4 portrait;margin:11mm 11mm 14mm;
-    @bottom-left{content:"김만민 건축사 · ARCHITECT KIM MANMIN — Portfolio";font:7.5pt "Malgun Gothic",sans-serif;color:#4b567c}
-    @bottom-right{content:counter(page) " / " counter(pages);font:8pt "Malgun Gothic",sans-serif;color:#4b567c}}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   :root{--g:0px;--paper:#fff}
   body{background:#fff;font:9pt/1.55 "Malgun Gothic","Apple SD Gothic Neo",sans-serif}
@@ -180,7 +177,7 @@ sub,sup{font-size:12px;line-height:0}.ch{margin-top:26px;color:var(--sub);font-s
   .cm-intro-banner{grid-template-columns:1fr auto;margin-bottom:4mm}.cm-proj-title{font-size:11pt}
   .about-wrap{grid-template-columns:62mm 1fr;gap:8mm;break-inside:avoid}.bs-steps{grid-template-columns:repeat(5,1fr);gap:4mm}.lic-core{font-size:13pt;margin-bottom:3mm}.kira{width:11mm}
   /* 도구 카드: 글 왼쪽 · 화면 오른쪽, 카드는 쪽 사이에서 잘리지 않게 */
-  .list{columns:1;border-top:0}.list li{border-bottom:0;border-top:1.5pt solid var(--ink);padding-bottom:3mm;break-inside:avoid}details[data-same]>:not(summary){display:none!important}.list summary{grid-template-columns:9pt 12mm auto 1fr auto;min-height:0;padding:3pt 0;gap:6pt}.list b{font-size:10.5pt}[open]>summary .tg{display:none}.no,.de{display:block;grid-column:auto;grid-row:auto}.sw{width:8pt;height:8pt}
+  .list{columns:1;border-top:0}.list li{border-bottom:0;border-top:1.5pt solid var(--ink);padding-bottom:3mm;break-inside:avoid}html:not(.sp-cv) details[data-same]>:not(summary){display:none!important}.list summary{grid-template-columns:9pt 12mm auto 1fr auto;min-height:0;padding:3pt 0;gap:6pt}.list b{font-size:10.5pt}[open]>summary .tg{display:none}.no,.de{display:block;grid-column:auto;grid-row:auto}.sw{width:8pt;height:8pt}
   .ser{padding:0 0 2mm}.ser .sec-hd{margin:0;padding:0}.ser .sec-title{font-size:11pt}.ser .sec-sub{font-size:8pt}
   .wc{grid-template-columns:1.25fr 1fr;gap:2mm 6mm;padding:2mm 0 0}.wtitle{font-size:10.5pt;margin:1pt 0 3pt}.f{padding:2pt 5pt;margin-top:2pt;background:#f3f5fa}.wc img{max-height:44mm;width:auto;max-width:100%}
   .wcard-btn-group{gap:3pt;margin-top:4pt}.wcard-btn-group a{padding:2pt 5pt;font-size:7.5pt;background:none;color:var(--ink);gap:3pt}.wcard-btn-group svg{width:8pt;height:8pt}
@@ -190,14 +187,27 @@ sub,sup{font-size:12px;line-height:0}.ch{margin-top:26px;color:var(--sub);font-s
   .adv-grid>*,#brand,#contact,.lic-grid,.cm-proj-grid>*{break-inside:avoid}.bs-foot{grid-template-columns:repeat(3,1fr);margin-top:3mm;font-size:8.3pt}#brand img{max-width:22mm}.cinfo-val,.cperson-nm{font-size:9.5pt}
   .list li{padding-bottom:1.5mm}.ser .sec-sub{display:block}
   .wc p,.wc div{font-size:7.9pt!important;line-height:1.42!important}.wc .wtitle{margin:0 0 2pt}.wc{gap:1mm 5mm;grid-template-columns:1.45fr 1fr;padding-top:1mm}.wc .wtag,.wc .wfoot *{font-size:7.5pt!important}.wc img{max-height:38mm}.ser{padding-bottom:1mm}.ser .sec-sub,.ser .sec-title{line-height:1.35}.ser .sec-title{font-size:10pt}
-  #licenses{break-before:page}
+  html:not(.sp-on) #licenses{break-before:page}
+  /* 구간 출력: 고르지 않은 것 숨김 · 구간마다 새 쪽 */
+  #sp,.sp-x{display:none!important}html.sp-pg .sp-f{break-before:page!important}
   footer{background:none;color:var(--sub);padding:4mm 0 0;font-size:8pt;border-top:1px solid var(--line)}
+  .cm-proj-img{max-height:38mm}.v h3{font-size:8pt!important;line-height:1.35}.yt-desc{font-size:7.5pt;line-height:1.38}.vids{gap:3mm 4mm}
+  /* 가로: 도구 카드 두 줄 · 영상 여섯 줄 · CM 실적은 사진 왼쪽 */
+  html.sp-l .list{columns:2;column-gap:7mm}html.sp-l .list li:has(details[open]){column-span:none}/* 화면에서 펼친 카드는 두 줄을 가로지르므로 풀어 줌 */html.sp-l .wc img{max-height:32mm}html.sp-l .wc{grid-template-columns:2.1fr 1fr;gap:1mm 4mm}html.sp-l .wc p,html.sp-l .wc div{font-size:7.5pt!important;line-height:1.36!important}html.sp-l .wc .wtitle{font-size:9.5pt!important}html.sp-l .f{padding:1pt 5pt}
+  html.sp-l .vids{grid-template-columns:repeat(6,1fr)}html.sp-l .hero-desc{max-width:120mm}html.sp-l .scope-grid{gap:3mm 5mm}html.sp-l .scope-thumb img{aspect-ratio:5/2}
+  html.sp-l .cm-proj-grid{grid-template-columns:1fr}html.sp-l .cm-proj-card{display:grid;grid-template-columns:92mm 1fr;gap:6mm}html.sp-l .cm-proj-img{max-height:52mm}html.sp-l .cm-proj-list{margin:2mm 0}html.sp-l .cm-proj-list li{padding:2pt 0}
 }
+/* ══ 구간 고르기 창 ══ */
+#sp{margin:auto;border:0;padding:0;width:min(640px,calc(100vw - 24px));max-height:88vh;background:#fff;color:var(--ink)}#sp::backdrop{background:rgba(16,23,50,.7)}#sp form{display:flex;flex-direction:column;max-height:88vh}#sp h2{background:var(--ink);color:#fff;font-size:18px;line-height:1.4;padding:13px 18px}
+#sp .b{padding:14px 18px;overflow:auto}#sp .q,#sp .f{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}#sp .f{border-top:2px solid var(--ink);padding:12px 18px}#sp button{min-height:42px;padding:8px 14px;border:1px solid var(--ink);background:none;font-weight:600;font-size:15px}#sp #spG{background:var(--ink);color:#fff;margin-left:auto}#sp button:disabled{opacity:.45}
+#sp fieldset{border:0;border-top:1px solid var(--line);margin:14px 0 0;padding:10px 0 0;min-width:0}#sp legend{float:left;width:100%;font-weight:700;font-size:15px;margin-bottom:2px}#sp .l{clear:both;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px}#sp label{display:flex;gap:9px;align-items:center;min-height:38px;font-size:15px;cursor:pointer}#sp input{width:18px;height:18px;flex:none;margin:0;accent-color:var(--ink)}
+@media(max-width:560px){#sp .l{grid-template-columns:1fr 1fr}#sp #spG{margin-left:0;flex:1}}
 </style>
+<style id="mm-page">@media print{@page{size:A4 portrait;margin:14mm 12mm 22mm 14mm}}</style>
 <script id="mm-print-hp-name">
-/* MM-PRINT 홈피판 — PDF 저장 기본 이름: 김만민건축사_포트폴리오_YYYY-MM-DD (인쇄 동안만 제목 교체, 끝나면 원래대로) */
+/* MM-PRINT 홈피판 — PDF 저장 기본 이름: 김만민건축사_포트폴리오[_구간]_YYYYMMDD (인쇄 동안만 제목 교체, 끝나면 원래대로) */
 (function(){var t0=null;function p(n){return (n<10?'0':'')+n;}
-window.addEventListener('beforeprint',function(){if(t0===null){t0=document.title;}var d=new Date();document.title='김만민건축사_포트폴리오_'+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());});
+window.addEventListener('beforeprint',function(){if(t0===null){t0=document.title;}var d=new Date();var n=window.mmPrintName?mmPrintName():'';document.title='김만민건축사_포트폴리오_'+(n?n.replace(/[^가-힣A-Za-z0-9]/g,'')+'_':'')+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate());});
 window.addEventListener('afterprint',function(){if(t0!==null){document.title=t0;t0=null;}});})();
 </script>
 
@@ -1086,6 +1096,10 @@ window.addEventListener('afterprint',function(){if(t0!==null){document.title=t0;
 <svg fill="currentColor" height="16" viewbox="0 0 24 24" width="16"><path d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.8 5 12 5 12 5s-4.8 0-7 .1c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.2.8C6.8 19 12 19 12 19s4.8 0 7-.1c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM9.7 14.6V8.9l5.4 2.9-5.4 2.8z"></path></svg>
               YouTube 매뉴얼 롱폼
             </a>
+<a class="wcard-yt-btn wcard-yt-comic" href="https://youtube.com/shorts/CG_UlJM3ZEQ" rel="noopener" target="_blank">
+<svg fill="currentColor" height="16" viewbox="0 0 24 24" width="16"><path d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.8 5 12 5 12 5s-4.8 0-7 .1c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.2.8C6.8 19 12 19 12 19s4.8 0 7-.1c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM9.7 14.6V8.9l5.4 2.9-5.4 2.8z"></path></svg>
+              YouTube 만화 쇼츠
+            </a>
 <a class="wcard-manual-btn" href="https://manminkim-eng.github.io/Land-Use/manual/" rel="noopener" target="_blank">
 <svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"></path><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"></path></svg>
               사용자 매뉴얼
@@ -1218,6 +1232,10 @@ window.addEventListener('afterprint',function(){if(t0!==null){document.title=t0;
 <a class="wcard-yt-btn wcard-yt-long" href="https://youtu.be/9QMGKvIPyMo" rel="noopener" target="_blank">
 <svg fill="currentColor" height="16" viewbox="0 0 24 24" width="16"><path d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.8 5 12 5 12 5s-4.8 0-7 .1c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.2.8C6.8 19 12 19 12 19s4.8 0 7-.1c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM9.7 14.6V8.9l5.4 2.9-5.4 2.8z"></path></svg>
               YouTube 매뉴얼 롱폼
+            </a>
+<a class="wcard-yt-btn wcard-yt-comic" href="https://youtube.com/shorts/savHveykmFw" data-at="2027-01-01T07:50:00+09:00" hidden rel="noopener" target="_blank">
+<svg fill="currentColor" height="16" viewbox="0 0 24 24" width="16"><path d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.8 5 12 5 12 5s-4.8 0-7 .1c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.2.8C6.8 19 12 19 12 19s4.8 0 7-.1c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM9.7 14.6V8.9l5.4 2.9-5.4 2.8z"></path></svg>
+              YouTube 만화 쇼츠
             </a>
 <a class="wcard-manual-btn" href="https://manminkim-eng.github.io/Parking-Lot-Act/manual/" rel="noopener" target="_blank">
 <svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"></path><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"></path></svg>
@@ -1549,6 +1567,10 @@ window.addEventListener('afterprint',function(){if(t0!==null){document.title=t0;
 <svg fill="currentColor" height="16" viewbox="0 0 24 24" width="16"><path d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.8 5 12 5 12 5s-4.8 0-7 .1c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.2.8C6.8 19 12 19 12 19s4.8 0 7-.1c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM9.7 14.6V8.9l5.4 2.9-5.4 2.8z"></path></svg>
               YouTube 매뉴얼 롱폼
             </a>
+<a class="wcard-yt-btn wcard-yt-comic" href="https://youtube.com/shorts/97gP_SjPMB8" data-at="2026-12-28T07:50:00+09:00" hidden rel="noopener" target="_blank">
+<svg fill="currentColor" height="16" viewbox="0 0 24 24" width="16"><path d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.8 5 12 5 12 5s-4.8 0-7 .1c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.2.8C6.8 19 12 19 12 19s4.8 0 7-.1c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM9.7 14.6V8.9l5.4 2.9-5.4 2.8z"></path></svg>
+              YouTube 만화 쇼츠
+            </a>
 <a class="wcard-manual-btn" href="https://manminkim-eng.github.io/Building-Design-Review/manual/" rel="noopener" target="_blank">
 <svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"></path><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"></path></svg>
               사용자 매뉴얼
@@ -1614,6 +1636,10 @@ window.addEventListener('afterprint',function(){if(t0!==null){document.title=t0;
 <a class="wcard-yt-btn wcard-yt-long" href="https://youtu.be/xRE-WXw5tV4" rel="noopener" target="_blank">
 <svg fill="currentColor" height="16" viewbox="0 0 24 24" width="16"><path d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.8 5 12 5 12 5s-4.8 0-7 .1c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.2.8C6.8 19 12 19 12 19s4.8 0 7-.1c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM9.7 14.6V8.9l5.4 2.9-5.4 2.8z"></path></svg>
               YouTube 매뉴얼 롱폼
+            </a>
+<a class="wcard-yt-btn wcard-yt-comic" href="https://youtube.com/shorts/XXgX4cmtm3I" rel="noopener" target="_blank">
+<svg fill="currentColor" height="16" viewbox="0 0 24 24" width="16"><path d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.8 5 12 5 12 5s-4.8 0-7 .1c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.2.8C6.8 19 12 19 12 19s4.8 0 7-.1c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM9.7 14.6V8.9l5.4 2.9-5.4 2.8z"></path></svg>
+              YouTube 만화 쇼츠
             </a>
 <a class="wcard-manual-btn" href="https://manminkim-eng.github.io/Site-Analysis/manual/" rel="noopener" target="_blank">
 <svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"></path><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"></path></svg>
@@ -1681,6 +1707,10 @@ window.addEventListener('afterprint',function(){if(t0!==null){document.title=t0;
 <svg fill="currentColor" height="16" viewbox="0 0 24 24" width="16"><path d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.8 5 12 5 12 5s-4.8 0-7 .1c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.2.8C6.8 19 12 19 12 19s4.8 0 7-.1c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM9.7 14.6V8.9l5.4 2.9-5.4 2.8z"></path></svg>
               YouTube 매뉴얼 롱폼
             </a>
+<a class="wcard-yt-btn wcard-yt-comic" href="https://youtube.com/shorts/Q3ZjjCSV7-I" rel="noopener" target="_blank">
+<svg fill="currentColor" height="16" viewbox="0 0 24 24" width="16"><path d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.8 5 12 5 12 5s-4.8 0-7 .1c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.2.8C6.8 19 12 19 12 19s4.8 0 7-.1c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM9.7 14.6V8.9l5.4 2.9-5.4 2.8z"></path></svg>
+              YouTube 만화 쇼츠
+            </a>
 <a class="wcard-manual-btn" href="https://manminkim-eng.github.io/Construction-Cost/manual/" rel="noopener" target="_blank">
 <svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"></path><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"></path></svg>
               사용자 매뉴얼
@@ -1746,6 +1776,10 @@ window.addEventListener('afterprint',function(){if(t0!==null){document.title=t0;
 <a class="wcard-yt-btn wcard-yt-long" href="https://youtu.be/hKj0GE_YPao" rel="noopener" target="_blank">
 <svg fill="currentColor" height="16" viewbox="0 0 24 24" width="16"><path d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.8 5 12 5 12 5s-4.8 0-7 .1c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.2.8C6.8 19 12 19 12 19s4.8 0 7-.1c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM9.7 14.6V8.9l5.4 2.9-5.4 2.8z"></path></svg>
               YouTube 매뉴얼 롱폼
+            </a>
+<a class="wcard-yt-btn wcard-yt-comic" href="https://youtube.com/shorts/zVxJgmLXTQo" rel="noopener" target="_blank">
+<svg fill="currentColor" height="16" viewbox="0 0 24 24" width="16"><path d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.8 5 12 5 12 5s-4.8 0-7 .1c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.2.8C6.8 19 12 19 12 19s4.8 0 7-.1c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM9.7 14.6V8.9l5.4 2.9-5.4 2.8z"></path></svg>
+              YouTube 만화 쇼츠
             </a>
 <a class="wcard-manual-btn" href="https://manminkim-eng.github.io/Finishing-Materials/manual/" rel="noopener" target="_blank">
 <svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"></path><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"></path></svg>
@@ -1813,6 +1847,10 @@ window.addEventListener('afterprint',function(){if(t0!==null){document.title=t0;
 <svg fill="currentColor" height="16" viewbox="0 0 24 24" width="16"><path d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.8 5 12 5 12 5s-4.8 0-7 .1c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.2.8C6.8 19 12 19 12 19s4.8 0 7-.1c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM9.7 14.6V8.9l5.4 2.9-5.4 2.8z"></path></svg>
               YouTube 매뉴얼 롱폼
             </a>
+<a class="wcard-yt-btn wcard-yt-comic" href="https://youtube.com/shorts/beaYNnCGn80" rel="noopener" target="_blank">
+<svg fill="currentColor" height="16" viewbox="0 0 24 24" width="16"><path d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.8 5 12 5 12 5s-4.8 0-7 .1c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.2.8C6.8 19 12 19 12 19s4.8 0 7-.1c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM9.7 14.6V8.9l5.4 2.9-5.4 2.8z"></path></svg>
+              YouTube 만화 쇼츠
+            </a>
 <a class="wcard-manual-btn" href="https://manminkim-eng.github.io/Life-Cycle-Cost/manual/" rel="noopener" target="_blank">
 <svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"></path><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"></path></svg>
               사용자 매뉴얼
@@ -1878,6 +1916,10 @@ window.addEventListener('afterprint',function(){if(t0!==null){document.title=t0;
 <svg fill="currentColor" height="16" viewbox="0 0 24 24" width="16"><path d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.8 5 12 5 12 5s-4.8 0-7 .1c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.2.8C6.8 19 12 19 12 19s4.8 0 7-.1c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM9.7 14.6V8.9l5.4 2.9-5.4 2.8z"></path></svg>
               YouTube 매뉴얼 롱폼
             </a>
+<a class="wcard-yt-btn wcard-yt-comic" href="https://youtube.com/shorts/HZRxKFqDZfc" rel="noopener" target="_blank">
+<svg fill="currentColor" height="16" viewbox="0 0 24 24" width="16"><path d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.8 5 12 5 12 5s-4.8 0-7 .1c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.2.8C6.8 19 12 19 12 19s4.8 0 7-.1c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM9.7 14.6V8.9l5.4 2.9-5.4 2.8z"></path></svg>
+              YouTube 만화 쇼츠
+            </a>
 <a class="wcard-manual-btn" href="https://manminkim-eng.github.io/Building-Certification/manual/" rel="noopener" target="_blank">
 <svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"></path><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"></path></svg>
               사용자 매뉴얼
@@ -1942,6 +1984,10 @@ window.addEventListener('afterprint',function(){if(t0!==null){document.title=t0;
 <a class="wcard-yt-btn wcard-yt-long" href="https://youtu.be/WlMHmAGMHKg" rel="noopener" target="_blank">
 <svg fill="currentColor" height="16" viewbox="0 0 24 24" width="16"><path d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.8 5 12 5 12 5s-4.8 0-7 .1c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.2.8C6.8 19 12 19 12 19s4.8 0 7-.1c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM9.7 14.6V8.9l5.4 2.9-5.4 2.8z"></path></svg>
               YouTube 매뉴얼 롱폼
+            </a>
+<a class="wcard-yt-btn wcard-yt-comic" href="https://youtube.com/shorts/IFmyCAs06MY" rel="noopener" target="_blank">
+<svg fill="currentColor" height="16" viewbox="0 0 24 24" width="16"><path d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.8 5 12 5 12 5s-4.8 0-7 .1c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.2.8C6.8 19 12 19 12 19s4.8 0 7-.1c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM9.7 14.6V8.9l5.4 2.9-5.4 2.8z"></path></svg>
+              YouTube 만화 쇼츠
             </a>
 <a class="wcard-manual-btn" href="https://manminkim-eng.github.io/Pre-Construction-Duties/manual/" rel="noopener" target="_blank">
 <svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"></path><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"></path></svg>
@@ -2072,6 +2118,10 @@ window.addEventListener('afterprint',function(){if(t0!==null){document.title=t0;
 <svg fill="currentColor" height="16" viewbox="0 0 24 24" width="16"><path d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.8 5 12 5 12 5s-4.8 0-7 .1c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.2.8C6.8 19 12 19 12 19s4.8 0 7-.1c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM9.7 14.6V8.9l5.4 2.9-5.4 2.8z"></path></svg>
               YouTube 매뉴얼 롱폼
             </a>
+<a class="wcard-yt-btn wcard-yt-comic" href="https://youtube.com/shorts/nkinCugRRrY" data-at="2026-12-31T07:50:00+09:00" hidden rel="noopener" target="_blank">
+<svg fill="currentColor" height="16" viewbox="0 0 24 24" width="16"><path d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.8 5 12 5 12 5s-4.8 0-7 .1c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.2.8C6.8 19 12 19 12 19s4.8 0 7-.1c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM9.7 14.6V8.9l5.4 2.9-5.4 2.8z"></path></svg>
+              YouTube 만화 쇼츠
+            </a>
 <a class="wcard-manual-btn" href="https://manminkim-eng.github.io/Seismic-Evaluation/manual/" rel="noopener" target="_blank">
 <svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"></path><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"></path></svg>
               사용자 매뉴얼
@@ -2137,6 +2187,10 @@ window.addEventListener('afterprint',function(){if(t0!==null){document.title=t0;
 <a class="wcard-yt-btn wcard-yt-long" href="https://youtu.be/hu0zdEbMU2g" rel="noopener" target="_blank">
 <svg fill="currentColor" height="16" viewbox="0 0 24 24" width="16"><path d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.8 5 12 5 12 5s-4.8 0-7 .1c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.2.8C6.8 19 12 19 12 19s4.8 0 7-.1c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM9.7 14.6V8.9l5.4 2.9-5.4 2.8z"></path></svg>
               YouTube 매뉴얼 롱폼
+            </a>
+<a class="wcard-yt-btn wcard-yt-comic" href="https://youtube.com/shorts/OX4kwYKAGso" data-at="2026-12-27T07:50:00+09:00" hidden rel="noopener" target="_blank">
+<svg fill="currentColor" height="16" viewbox="0 0 24 24" width="16"><path d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.8 5 12 5 12 5s-4.8 0-7 .1c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.2.8C6.8 19 12 19 12 19s4.8 0 7-.1c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM9.7 14.6V8.9l5.4 2.9-5.4 2.8z"></path></svg>
+              YouTube 만화 쇼츠
             </a>
 <a class="wcard-manual-btn" href="https://manminkim-eng.github.io/architectural-structure/manual/" rel="noopener" target="_blank">
 <svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"></path><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"></path></svg>
@@ -2390,6 +2444,10 @@ window.addEventListener('afterprint',function(){if(t0!==null){document.title=t0;
 <svg fill="currentColor" height="16" viewbox="0 0 24 24" width="16"><path d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.8 5 12 5 12 5s-4.8 0-7 .1c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.2.8C6.8 19 12 19 12 19s4.8 0 7-.1c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM9.7 14.6V8.9l5.4 2.9-5.4 2.8z"></path></svg>
               YouTube 매뉴얼 롱폼
             </a>
+<a class="wcard-yt-btn wcard-yt-comic" href="https://youtube.com/shorts/_Yv5KvtIMdU" data-at="2026-12-29T07:50:00+09:00" hidden rel="noopener" target="_blank">
+<svg fill="currentColor" height="16" viewbox="0 0 24 24" width="16"><path d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.8 5 12 5 12 5s-4.8 0-7 .1c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.2.8C6.8 19 12 19 12 19s4.8 0 7-.1c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM9.7 14.6V8.9l5.4 2.9-5.4 2.8z"></path></svg>
+              YouTube 만화 쇼츠
+            </a>
 <a class="wcard-manual-btn" href="https://manminkim-eng.github.io/CHWS-STSTEM/manual/" rel="noopener" target="_blank">
 <svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"></path><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"></path></svg>
               사용자 매뉴얼
@@ -2453,6 +2511,10 @@ window.addEventListener('afterprint',function(){if(t0!==null){document.title=t0;
 <svg fill="currentColor" height="16" viewbox="0 0 24 24" width="16"><path d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.8 5 12 5 12 5s-4.8 0-7 .1c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.2.8C6.8 19 12 19 12 19s4.8 0 7-.1c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM9.7 14.6V8.9l5.4 2.9-5.4 2.8z"></path></svg>
               YouTube 매뉴얼 롱폼
             </a>
+<a class="wcard-yt-btn wcard-yt-comic" href="https://youtube.com/shorts/BzIRiM8T190" rel="noopener" target="_blank">
+<svg fill="currentColor" height="16" viewbox="0 0 24 24" width="16"><path d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.8 5 12 5 12 5s-4.8 0-7 .1c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.2.8C6.8 19 12 19 12 19s4.8 0 7-.1c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM9.7 14.6V8.9l5.4 2.9-5.4 2.8z"></path></svg>
+              YouTube 만화 쇼츠
+            </a>
 <a class="wcard-manual-btn" href="https://manminkim-eng.github.io/Air-Conditioning-Duct/manual/" rel="noopener" target="_blank">
 <svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"></path><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"></path></svg>
               사용자 매뉴얼
@@ -2515,6 +2577,10 @@ window.addEventListener('afterprint',function(){if(t0!==null){document.title=t0;
 <a class="wcard-yt-btn wcard-yt-long" href="https://youtu.be/QMYdO_UjB8Q" rel="noopener" target="_blank">
 <svg fill="currentColor" height="16" viewbox="0 0 24 24" width="16"><path d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.8 5 12 5 12 5s-4.8 0-7 .1c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.2.8C6.8 19 12 19 12 19s4.8 0 7-.1c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM9.7 14.6V8.9l5.4 2.9-5.4 2.8z"></path></svg>
               YouTube 매뉴얼 롱폼
+            </a>
+<a class="wcard-yt-btn wcard-yt-comic" href="https://youtube.com/shorts/3EwJEFBYplM" data-at="2027-01-02T07:50:00+09:00" hidden rel="noopener" target="_blank">
+<svg fill="currentColor" height="16" viewbox="0 0 24 24" width="16"><path d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.8 5 12 5 12 5s-4.8 0-7 .1c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.2.8C6.8 19 12 19 12 19s4.8 0 7-.1c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM9.7 14.6V8.9l5.4 2.9-5.4 2.8z"></path></svg>
+              YouTube 만화 쇼츠
             </a>
 <a class="wcard-manual-btn" href="https://manminkim-eng.github.io/Booster-Pump/manual/" rel="noopener" target="_blank">
 <svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"></path><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"></path></svg>
@@ -2702,6 +2768,10 @@ window.addEventListener('afterprint',function(){if(t0!==null){document.title=t0;
 <svg fill="currentColor" height="16" viewbox="0 0 24 24" width="16"><path d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.8 5 12 5 12 5s-4.8 0-7 .1c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.2.8C6.8 19 12 19 12 19s4.8 0 7-.1c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM9.7 14.6V8.9l5.4 2.9-5.4 2.8z"></path></svg>
               YouTube 매뉴얼 롱폼
             </a>
+<a class="wcard-yt-btn wcard-yt-comic" href="https://youtube.com/shorts/CZAuNHnJjjE" rel="noopener" target="_blank">
+<svg fill="currentColor" height="16" viewbox="0 0 24 24" width="16"><path d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.8 5 12 5 12 5s-4.8 0-7 .1c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.2.8C6.8 19 12 19 12 19s4.8 0 7-.1c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM9.7 14.6V8.9l5.4 2.9-5.4 2.8z"></path></svg>
+              YouTube 만화 쇼츠
+            </a>
 <a class="wcard-manual-btn" href="https://manminkim-eng.github.io/Radiant-Time-Series-Method/manual/" rel="noopener" target="_blank">
 <svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"></path><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"></path></svg>
               사용자 매뉴얼
@@ -2830,6 +2900,10 @@ window.addEventListener('afterprint',function(){if(t0!==null){document.title=t0;
 <svg fill="currentColor" height="16" viewbox="0 0 24 24" width="16"><path d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.8 5 12 5 12 5s-4.8 0-7 .1c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.2.8C6.8 19 12 19 12 19s4.8 0 7-.1c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM9.7 14.6V8.9l5.4 2.9-5.4 2.8z"></path></svg>
               YouTube 매뉴얼 롱폼
             </a>
+<a class="wcard-yt-btn wcard-yt-comic" href="https://youtube.com/shorts/ytRtHMDd9LU" data-at="2026-12-26T07:50:00+09:00" hidden rel="noopener" target="_blank">
+<svg fill="currentColor" height="16" viewbox="0 0 24 24" width="16"><path d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.8 5 12 5 12 5s-4.8 0-7 .1c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.2.8C6.8 19 12 19 12 19s4.8 0 7-.1c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM9.7 14.6V8.9l5.4 2.9-5.4 2.8z"></path></svg>
+              YouTube 만화 쇼츠
+            </a>
 <a class="wcard-manual-btn" href="https://manminkim-eng.github.io/fire-hydrant-calc/manual/" rel="noopener" target="_blank">
 <svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"></path><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"></path></svg>
               사용자 매뉴얼
@@ -2893,6 +2967,10 @@ window.addEventListener('afterprint',function(){if(t0!==null){document.title=t0;
 <svg fill="currentColor" height="16" viewbox="0 0 24 24" width="16"><path d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.8 5 12 5 12 5s-4.8 0-7 .1c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.2.8C6.8 19 12 19 12 19s4.8 0 7-.1c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM9.7 14.6V8.9l5.4 2.9-5.4 2.8z"></path></svg>
               YouTube 매뉴얼 롱폼
             </a>
+<a class="wcard-yt-btn wcard-yt-comic" href="https://youtube.com/shorts/Hhd04jPcbig" data-at="2026-12-30T07:50:00+09:00" hidden rel="noopener" target="_blank">
+<svg fill="currentColor" height="16" viewbox="0 0 24 24" width="16"><path d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.8 5 12 5 12 5s-4.8 0-7 .1c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.2.8C6.8 19 12 19 12 19s4.8 0 7-.1c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM9.7 14.6V8.9l5.4 2.9-5.4 2.8z"></path></svg>
+              YouTube 만화 쇼츠
+            </a>
 <a class="wcard-manual-btn" href="https://manminkim-eng.github.io/outdoor-hydrant-calc/manual/" rel="noopener" target="_blank">
 <svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"></path><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"></path></svg>
               사용자 매뉴얼
@@ -2955,6 +3033,10 @@ window.addEventListener('afterprint',function(){if(t0!==null){document.title=t0;
 <a class="wcard-yt-btn wcard-yt-long" href="https://youtu.be/Nht-lYU03WI" rel="noopener" target="_blank">
 <svg fill="currentColor" height="16" viewbox="0 0 24 24" width="16"><path d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.8 5 12 5 12 5s-4.8 0-7 .1c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.2.8C6.8 19 12 19 12 19s4.8 0 7-.1c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM9.7 14.6V8.9l5.4 2.9-5.4 2.8z"></path></svg>
               YouTube 매뉴얼 롱폼
+            </a>
+<a class="wcard-yt-btn wcard-yt-comic" href="https://youtube.com/shorts/2eNe5x2Ano8" data-at="2027-01-03T07:50:00+09:00" hidden rel="noopener" target="_blank">
+<svg fill="currentColor" height="16" viewbox="0 0 24 24" width="16"><path d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.8 5 12 5 12 5s-4.8 0-7 .1c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.2.8C6.8 19 12 19 12 19s4.8 0 7-.1c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM9.7 14.6V8.9l5.4 2.9-5.4 2.8z"></path></svg>
+              YouTube 만화 쇼츠
             </a>
 <a class="wcard-manual-btn" href="https://manminkim-eng.github.io/fire-sprinkler-calc/manual/" rel="noopener" target="_blank">
 <svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"></path><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"></path></svg>
@@ -3392,6 +3474,10 @@ window.addEventListener('afterprint',function(){if(t0!==null){document.title=t0;
 <svg fill="currentColor" height="16" viewbox="0 0 24 24" width="16"><path d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.8 5 12 5 12 5s-4.8 0-7 .1c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.2.8C6.8 19 12 19 12 19s4.8 0 7-.1c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM9.7 14.6V8.9l5.4 2.9-5.4 2.8z"></path></svg>
               YouTube 매뉴얼 롱폼
             </a>
+<a class="wcard-yt-btn wcard-yt-comic" href="https://youtube.com/shorts/ireuovF7UgQ" rel="noopener" target="_blank">
+<svg fill="currentColor" height="16" viewbox="0 0 24 24" width="16"><path d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.8 5 12 5 12 5s-4.8 0-7 .1c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.2.8C6.8 19 12 19 12 19s4.8 0 7-.1c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM9.7 14.6V8.9l5.4 2.9-5.4 2.8z"></path></svg>
+              YouTube 만화 쇼츠
+            </a>
 <a class="wcard-manual-btn" href="https://manminkim-eng.github.io/Fire-Protection-Systems/manual/" rel="noopener" target="_blank">
 <svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"></path><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"></path></svg>
               사용자 매뉴얼
@@ -3583,6 +3669,10 @@ window.addEventListener('afterprint',function(){if(t0!==null){document.title=t0;
 <svg fill="currentColor" height="16" viewbox="0 0 24 24" width="16"><path d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.8 5 12 5 12 5s-4.8 0-7 .1c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.2.8C6.8 19 12 19 12 19s4.8 0 7-.1c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM9.7 14.6V8.9l5.4 2.9-5.4 2.8z"></path></svg>
               YouTube 매뉴얼 롱폼
             </a>
+<a class="wcard-yt-btn wcard-yt-comic" href="https://youtube.com/shorts/Oh-ByDmSsNU" data-at="2027-01-04T07:50:00+09:00" hidden rel="noopener" target="_blank">
+<svg fill="currentColor" height="16" viewbox="0 0 24 24" width="16"><path d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.8 5 12 5 12 5s-4.8 0-7 .1c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.2.8C6.8 19 12 19 12 19s4.8 0 7-.1c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM9.7 14.6V8.9l5.4 2.9-5.4 2.8z"></path></svg>
+              YouTube 만화 쇼츠
+            </a>
 <a class="wcard-manual-btn" href="https://manminkim-eng.github.io/tomog-ongbyeog/manual/" rel="noopener" target="_blank">
 <svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"></path><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"></path></svg>
               사용자 매뉴얼
@@ -3644,6 +3734,10 @@ window.addEventListener('afterprint',function(){if(t0!==null){document.title=t0;
 <a class="wcard-yt-btn wcard-yt-long" href="https://youtu.be/59fGoN8zY1g" rel="noopener" target="_blank">
 <svg fill="currentColor" height="16" viewbox="0 0 24 24" width="16"><path d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.8 5 12 5 12 5s-4.8 0-7 .1c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.2.8C6.8 19 12 19 12 19s4.8 0 7-.1c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM9.7 14.6V8.9l5.4 2.9-5.4 2.8z"></path></svg>
               YouTube 매뉴얼 롱폼
+            </a>
+<a class="wcard-yt-btn wcard-yt-comic" href="https://youtube.com/shorts/tC2hyS5L6kI" rel="noopener" target="_blank">
+<svg fill="currentColor" height="16" viewbox="0 0 24 24" width="16"><path d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.8 5 12 5 12 5s-4.8 0-7 .1c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.2.8C6.8 19 12 19 12 19s4.8 0 7-.1c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM9.7 14.6V8.9l5.4 2.9-5.4 2.8z"></path></svg>
+              YouTube 만화 쇼츠
             </a>
 <a class="wcard-manual-btn" href="https://manminkim-eng.github.io/Soil-Bearing-Capacity/manual/" rel="noopener" target="_blank">
 <svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"></path><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"></path></svg>
@@ -4277,7 +4371,7 @@ window.addEventListener('afterprint',function(){if(t0!==null){document.title=t0;
             카카오톡 1:1 문의
           </a>
 
-<button aria-label="이 페이지를 PDF로 출력" class="btn-pdf-print" onclick="printPortfolio()" title="이 페이지를 A4 PDF로 저장 / 인쇄">
+<button aria-label="이 페이지를 PDF로 출력" class="btn-pdf-print" onclick="printPortfolio()" title="구간과 용지 방향을 골라 A4 PDF로 저장 / 인쇄">
 <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M6 9V2h12v7"></path><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect height="8" width="12" x="6" y="14"></rect></svg>
             포트폴리오 PDF 출력
           </button>
@@ -4285,7 +4379,7 @@ window.addEventListener('afterprint',function(){if(t0!==null){document.title=t0;
 <div>
           카카오톡 공유 — 주소 복사 후 카톡 채팅창에 붙여넣기<br/>
           1:1 문의 — 카카오 오픈채팅으로 기술 자문·설계 협업 문의<br/>
-          PDF 출력 — 포트폴리오 전체를 A4 PDF로 저장 (데스크탑 · 인쇄 창에서 「머리글과 바닥글」 해제)</div>
+          PDF 출력 — 전체나 고른 구간을 A4 세로 · 가로로 저장 (인쇄 창에서 「머리글과 바닥글」 해제)</div>
 
 <a class="btn-naver-blog" href="https://blog.naver.com/manmin72" rel="noopener" target="_blank" title="MANMIN 네이버 블로그 — 건축·토목·기계설비 실무 정보">
 <span class="naver-n">N</span>
@@ -4551,21 +4645,68 @@ document.querySelectorAll('main [onclick]:not(a):not(button)').forEach(function(
     e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus();
   });
 });
-/* PDF 출력 — 접힌 카드를 모두 펼치고 그림을 다 읽은 뒤 인쇄, 끝나면 원래대로 */
-var mmShut=[];
-function mmOpenAll(){
-  if(mmShut.length)return;
-  mmShut=[].slice.call(document.querySelectorAll('main details:not([open])'));mmShut.forEach(function(d){d.open=true});
-  document.querySelectorAll('.list,.vids').forEach(function(l){l.mmReset()});
-  document.querySelectorAll('main img[loading=lazy]').forEach(function(i){i.loading='eager'});
-}
-function printPortfolio(){
-  mmOpenAll();
-  var all=Promise.all([].slice.call(document.querySelectorAll('main img')).map(function(i){return i.decode?i.decode().catch(function(){}):0}));
-  Promise.race([all,new Promise(function(r){setTimeout(r,10000)})]).then(function(){window.print()});
-}
-addEventListener('beforeprint',mmOpenAll);
-addEventListener('afterprint',function(){mmShut.forEach(function(d){d.open=false});mmShut=[]});
+/* 예약 공개 영상 단추 — 공개 시각(data-at)이 지나면 보임 */
+document.querySelectorAll('a[data-at]').forEach(function(a){if(Date.now()>=Date.parse(a.dataset.at))a.hidden=false});
+/* PDF 출력 — 구간 · 용지 방향을 골라 인쇄(방식은 경력 대시보드 「구간 인쇄 v1」, 여백 · 바닥글은 MM-PRINT 규칙)
+   구간은 아래 U 에만 적는다. 도구 · 영상은 목록 줄의 data-k(공종)로 나뉘므로 카드를 더해도 고칠 것이 없다 */
+(function(){
+  var D=document,H=D.documentElement,$=function(s){return [].slice.call(D.querySelectorAll(s))},K={arch:'건축',struct:'구조',mech:'기계',fire:'소방',civil:'토목'};
+  var U=[['소개','첫 화면 · 요약','.hero,.facts'],['소개','전문분야','#expertise'],['소개','자격','#licenses'],['소개','설계 & CM','#scope'],['소개','CM 실적','#cm-projects'],['소개','자문','#advisory'],['소개','프로필','#about'],['소개','브랜드','#brand'],['소개','연락처','#contact,main~footer']];
+  [['웹 도구','tl','#tools-hub'],['유튜브','vl','#youtube']].forEach(function(g){Object.keys(K).forEach(function(k){U.push([g[0],K[k],'#'+g[1]+'>li[data-k='+k+']',g[2]])})});
+  U=U.map(function(u){return {g:u[0],t:u[1],e:$(u[2]),box:u[3]?D.querySelector(u[3]):null}});
+  var sel=null,land=false,pgs=false,shut=[],flt=[],pg=D.getElementById('mm-page');
+  var name=function(){if(!sel)return '';var G={};sel.forEach(function(i){(G[U[i].g]=G[U[i].g]||[]).push(U[i].t)});
+    var g=Object.keys(G),full=function(x){return G[x].length===U.filter(function(u){return u.g===x}).length};
+    if(g.every(full))return g.join(' · ');
+    if(sel.length===1)return (U[sel[0]].g==='소개'?'':U[sel[0]].g+' ')+U[sel[0]].t;
+    return sel.length+'개 구간'};
+  window.mmPrintName=name;
+  function apply(){
+    $('.sp-x,.sp-f').forEach(function(x){x.classList.remove('sp-x','sp-f')});
+    var on=function(i){return !sel||sel.indexOf(i)>-1};
+    H.classList.toggle('sp-on',!!sel);H.classList.toggle('sp-l',land);H.classList.toggle('sp-pg',pgs);
+    H.classList.toggle('sp-cv',!!sel&&on(13)&&!on(10));   /* 토목만 고르면 통합 포털 카드도 보임(구조와 함께면 한 번만) */
+    var n=0;U.forEach(function(u,i){
+      if(!on(i)){u.e.forEach(function(x){x.classList.add('sp-x')});return}
+      var first=u.box&&!u.box.dataset.sp;if(u.box)u.box.dataset.sp=1;
+      if(n++){(first?u.box:u.e[0]).classList.add('sp-f')}});
+    ['#tools-hub','#youtube'].forEach(function(s){var x=D.querySelector(s),a=U.map(function(u,i){return u.box===x?on(i):null}).filter(function(v){return v!==null});
+      delete x.dataset.sp;if(a.indexOf(true)<0)x.classList.add('sp-x');
+      if(a.indexOf(false)>-1)[].slice.call(x.querySelectorAll('.series')).forEach(function(y){y.classList.add('sp-x')})});
+    var d=new Date(),z=function(v){return (v<10?'0':'')+v},B='font:7pt/1.3 "Malgun Gothic",sans-serif;color:#333;border-top:.75pt solid #475569;vertical-align:top;padding-top:1.4mm;margin-top:8mm;height:8mm;';
+    pg.textContent='@media print{@page{size:A4 '+(land?'landscape':'portrait')+';margin:14mm 12mm 22mm 14mm;@bottom-left{content:"김만민 건축사 · 포트폴리오";'+B+'text-align:left}@bottom-center{content:"'+(name()||'전체')+'";'+B+'text-align:center}@bottom-right{content:"작성일 '+d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+' · " counter(page) " / " counter(pages);'+B+'text-align:right}}}';
+  }
+  function openAll(){
+    if(shut.length||flt.length)return;
+    shut=$('main details:not([open])').filter(function(d){return !d.closest('.sp-x')});shut.forEach(function(d){d.open=true});
+    flt=$('.bar button[aria-pressed=true]');$('.list,.vids').forEach(function(l){l.mmReset()});
+    $('main img').forEach(function(i){if(!i.closest('.sp-x')){i.loading='eager';i.decoding='sync'}});   /* async 면 인쇄에서 그림이 빠질 수 있음 */
+  }
+  function go(){
+    apply();openAll();
+    var all=Promise.all($('main img').filter(function(i){return !i.closest('.sp-x')}).map(function(i){return i.decode?i.decode().catch(function(){}):0}));
+    return Promise.race([all,new Promise(function(r){setTimeout(r,20000)})]).then(function(){if(dl.open)dl.close();cnt();window.print();addEventListener('pointerdown',back,{once:true})});
+  }
+  addEventListener('beforeprint',function(){apply();openAll()});
+  /* 끝나면 펼친 카드 · 공종 거르기 · 구간을 되돌림. afterprint 가 안 오는 브라우저(아이폰)는 다음에 화면을 누를 때 */
+  function back(){shut.forEach(function(d){d.open=false});shut=[];flt.forEach(function(b){b.click()});flt=[];sel=null;land=pgs=false;apply()}
+  addEventListener('afterprint',back);
+  var dl=D.createElement('dialog');dl.id='sp';dl.setAttribute('aria-labelledby','spT');
+  dl.innerHTML='<form method="dialog"><h2 id="spT">인쇄할 구간 고르기</h2><div class="b"><div class="q"><button type="button" data-a="*">전체</button><button type="button" data-a="소개">소개만</button><button type="button" data-a="웹 도구">웹 도구만</button><button type="button" data-a="">모두 풀기</button></div>'+['소개','웹 도구','유튜브'].map(function(g){return '<fieldset><legend>'+g+'</legend><div class="l">'+U.map(function(u,i){return u.g===g?'<label><input type="checkbox" value="'+i+'"> '+u.t.replace('&','&amp;')+'</label>':''}).join('')+'</div></fieldset>'}).join('')+'</div><div class="f"><label><input type="radio" name="spo" value="p">A4 세로</label><label><input type="radio" name="spo" value="l">A4 가로</label><label><input type="checkbox" id="spP">구간마다 새 쪽</label><button type="button" id="spG">인쇄 / PDF</button><button>닫기</button></div></form>';
+  D.body.appendChild(dl);
+  var C=[].slice.call(dl.querySelectorAll('.l input')),G=dl.querySelector('#spG');
+  function cnt(){var n=C.filter(function(c){return c.checked}).length;G.disabled=!n;G.textContent=(n===C.length?'전체':n+'개 구간')+' 인쇄 / PDF'}
+  dl.addEventListener('change',cnt);
+  dl.addEventListener('click',function(e){
+    var a=e.target.dataset?e.target.dataset.a:null;
+    if(a!=null){C.forEach(function(c){c.checked=a==='*'||U[c.value].g===a});cnt()}
+    if(e.target===G){sel=C.filter(function(c){return c.checked}).map(function(c){return +c.value});if(sel.length===U.length)sel=null;
+      land=dl.querySelector('[value=l]').checked;pgs=dl.querySelector('#spP').checked;G.disabled=true;G.textContent='그림 읽는 중…';go()}
+  });
+  window.printPortfolio=function(){if(!dl.showModal){sel=null;go();return}   /* 옛 브라우저는 전체 세로로 */
+    C.forEach(function(c){c.checked=true});dl.querySelector('[value=p]').checked=true;dl.querySelector('#spP').checked=false;cnt();dl.showModal()};
+  apply();
+})();
 </script>
 <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e7878b8cc50d40039bb212406a3f1757"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
