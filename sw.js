@@ -3,7 +3,7 @@
    김만민 건축사 — 대성건축사사무소
    ══════════════════════════════════════════════════════ */
 
-const CACHE_VERSION = 'manmin-v4.34';   /* 2026-12-25 경력 종합 카드 1,288 → 1,133건(§25-6-236) */
+const CACHE_VERSION = 'manmin-v5.0';   /* 2026-12-25 C안 「도면목록」 디자인 · 구조 개편 */
 /* §17-1 — 같은 origin(manminkim-eng.github.io)에 40여 개 도구 캐시가 있다. 홈페이지 캐시명은 manmin-v<숫자> 계열만이다
    (manmin-hub- · manmin-mech-portal- · manmin-arch-portal- 등 다른 도구 접두어는 제외) */
 const mmOwn = (k) => /^manmin-v\d/.test(k);
@@ -73,7 +73,10 @@ self.addEventListener('fetch', event => {
   /* HTML 내비게이션 → Network First + offline fallback */
   if (req.mode === 'navigate') {
     event.respondWith(
-      fetch(req).catch(() => caches.match(OFFLINE_PAGE))
+      fetch(req).catch(async () => {
+        const cache = await caches.open(CACHE_VERSION);   /* 저장해 둔 화면이 있으면 그것을, 없으면 오프라인 안내 */
+        return (await cache.match(req, { ignoreSearch: true })) || cache.match(OFFLINE_PAGE);
+      })
     );
     return;
   }
