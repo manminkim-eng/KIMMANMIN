@@ -86,17 +86,16 @@
 <!-- PWA Manifest -->
 <link rel="manifest" href="./manifest.json">
 
-<!-- 글꼴: IBM Plex Sans KR -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- 글꼴: Pretendard(웹도구와 같음) -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://img.youtube.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
 <!-- 로컬 폴백 폰트(오프라인·차단망 대응). 온라인에서는 다운로드되지 않음 -->
 <link rel="stylesheet" href="./assets/fonts/manmin-fonts.css">
 
 <style>
 :root{--y:#e89c07;--ink:#1b2750;--sub:#4b567c;--paper:#f3f5fa;--line:#cdd4e6;--link:#23408f;--w:1160px;--g:clamp(18px,4vw,48px)}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.7 "IBM Plex Sans KR","Noto Sans KR Local","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}body{margin:0;background:var(--paper);color:var(--ink);letter-spacing:-.01em;font:400 16px/1.7 "Pretendard Variable",Pretendard,"Noto Sans KR Local","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}img{max-width:100%;height:auto;display:block}ul{list-style:none;margin:0;padding:0}h2,h3,p{margin:0}svg{flex:none}:focus-visible{outline:3px solid var(--link);outline-offset:2px}[hidden]{display:none!important}
 .in,.sec-hd,.inner{max-width:calc(var(--w) + 2*var(--g));margin-inline:auto;padding-inline:var(--g)}
 header{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff}header .in{display:flex;align-items:center;gap:28px;height:60px}.lo{display:flex;align-items:center;gap:12px;font-weight:700;font-size:17px;margin-right:auto;white-space:nowrap}.lo img{width:38px}nav{display:flex;gap:22px;font-size:15px;font-weight:500}nav a{padding:8px 0;white-space:nowrap}
@@ -158,6 +157,8 @@ sub,sup{font-size:12px;line-height:0}.ch{margin-top:26px;color:var(--sub);font-s
 .bs-step svg text{font-size:13px;fill:var(--sub);opacity:1}
 
 .contact-action-row>.card-btn{background:var(--ink);color:#fff}.cinfo-val a{color:var(--link);text-decoration:underline;text-underline-offset:3px}
+/* ══ 휴대폰 글씨 — 위 규칙의 13 · 14 · 15px 를 한 단계(1px) 크게, 도구 이름 17px, 설명 글 색 진하게. 위에서 크기를 바꾸면 여기도 맞출 것 ══ */
+@media screen and (max-width:760px){:root{--sub:#3b4569}.list b{font-size:17px}.who span,.stat-lbl{font-size:15px}.spec-row{font-size:16px}.spec-k,.sec-eyebrow,.contact-pre{font-size:15px}.bar button{font-size:16px}.bar em{font-size:15px}.no{font-size:14px}.de,.go{font-size:15px}[open]>summary .tg{font-size:14px}.ser .sec-sub{font-size:16px}.wtag,.cm-tag,.chips span{font-size:14px}.wdesc{font-size:16px}.f,.wfoot,.wcard-btn-group a{font-size:15px}.v h3{font-size:16px}.vids summary,.yt-desc,.yt-cat,.yt-meta{font-size:15px}.exp-icon,.exp-tag{font-size:14px}.exp-body{font-size:16px}.scope-en,.cm-proj-en,.cm-proj-id,.cm-proj-badge,.lic-en,.adv-item-en,.adv-region-en,.arc-en,.cm-intro-label{font-size:14px}.scope-desc{font-size:16px}.cm-istat-l{font-size:15px}.cm-proj-desc,.cm-proj-list li{font-size:16px}.lic-core-s,.lic-zoom,.adv-item-hint,.lic-sp-sub,.lic-special button,.adv-cert-btn{font-size:15px}.arc-card .arc-en,.arc-stat-l{font-size:14px}.arc-desc,.arc-go{font-size:16px}.adv-item-meta,.profile-pos{font-size:15px}.profile-row,.comp-d{font-size:16px}.bs-step,.cinfo-key{font-size:15px}.contact-action-row>*,.btn-naver-blog{font-size:16px}.ccard>div,.lic-modal-footer,.series{font-size:15px}.cm-cap{font-size:16px}.v h3,.scope-desc,.wc>div>div:last-child{font-size:15px}.brand-story{font-size:16px}.wcm-footer{font-size:15px}.bs-foot,.ch{font-size:16px}.bs-fk{font-size:15px}.cinfo-grid{grid-template-columns:auto 1fr;gap:12px 20px}}
 /* ══ 인쇄(PDF 출력) — A4 세로 · 흰 바탕 · 접힌 카드는 site.js 가 모두 펼침 ══ */
 @media print{
   @page{size:A4 portrait;margin:11mm 11mm 14mm;
