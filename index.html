@@ -158,6 +158,21 @@ sub,sup{font-size:12px;line-height:0}.ch{margin-top:26px;color:var(--sub);font-s
 
 .contact-action-row>.card-btn{background:var(--ink);color:#fff}.cinfo-val a{color:var(--link);text-decoration:underline;text-underline-offset:3px}
 /* ══ 휴대폰 글씨 — 위 규칙의 13 · 14 · 15px 를 한 단계(1px) 크게, 도구 이름 17px, 설명 글 색 진하게. 위에서 크기를 바꾸면 여기도 맞출 것 ══ */
+.co-nm,.co-addr{font-weight:700}.bs-hd{margin-bottom:17px}
+/* 줄 높이 통일: 첫 화면 표 · CM 실적 · 프로필 · 웹 도구 목록 = 한 줄 48px (화면만, 인쇄는 그대로) */
+@media screen{:root{--row:48px}.spec-row,.cm-proj-list li,.cm-proj-body>.cm-proj-tags,.profile-row{box-sizing:border-box;min-height:var(--row);padding:1px 0;align-items:center;line-height:1.4}
+.cm-proj-body>.cm-proj-tags{grid-auto-rows:auto;align-content:center}
+.list summary{box-sizing:border-box;min-height:calc(var(--row) - 1px);padding:2px 0}
+details:not([open])>summary .de{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}}
+@media screen and (min-width:761px){.lic-item{box-sizing:border-box;min-height:126px}.comp-grid{grid-auto-rows:1fr}}
+@media screen and (max-width:760px){.list summary{padding:10px 0}details:not([open])>summary .de{-webkit-line-clamp:1}}
+/* 단추 · 줄 폭 맞춤: 첫 화면 단추 · 공종 단추는 같은 너비, CM 꼬리표는 위 표와 같은 폭 네 칸 */
+@media screen{.act{display:grid;grid-template-columns:repeat(3,140px)}.act a{text-align:center;padding-inline:4px}
+.bar{display:grid;grid-template-columns:repeat(6,108px)}.bar button{justify-content:center;padding-inline:4px;white-space:nowrap}
+.lic-special button:last-child{margin-right:0}.lic-special>button{justify-self:end;margin:0}}
+.cm-proj-tags{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);padding:7px 0;margin-top:-14px;font-size:15px;grid-auto-rows:1lh;align-items:center}.cm-proj-tags .cm-tag{margin:0}.cm-cap-row{column-gap:32px}
+@media screen and (max-width:760px){.act{grid-template-columns:repeat(3,1fr);gap:8px}.act a{padding-inline:2px}.bar{grid-template-columns:repeat(3,1fr)}.cm-cap-row{column-gap:24px}.cm-proj-tags{font-size:16px}.lic-special>button{justify-self:start;margin:-12px 0 6px}.lic-special:has(>button)>.lic-badge{grid-row:1/3}}
+@media screen and (max-width:359px){.act{grid-template-columns:1fr}}
 @media screen and (max-width:760px){:root{--sub:#3b4569}.list b{font-size:17px}.who span,.stat-lbl{font-size:15px}.spec-row{font-size:16px}.spec-k,.sec-eyebrow,.contact-pre{font-size:15px}.bar button{font-size:16px}.bar em{font-size:15px}.no{font-size:14px}.de,.go{font-size:15px}[open]>summary .tg{font-size:14px}.ser .sec-sub{font-size:16px}.wtag,.cm-tag,.chips span{font-size:14px}.wdesc{font-size:16px}.f,.wfoot,.wcard-btn-group a{font-size:15px}.v h3{font-size:16px}.vids summary,.yt-desc,.yt-cat,.yt-meta{font-size:15px}.exp-icon,.exp-tag{font-size:14px}.exp-body{font-size:16px}.scope-en,.cm-proj-en,.cm-proj-id,.cm-proj-badge,.lic-en,.adv-item-en,.adv-region-en,.arc-en,.cm-intro-label{font-size:14px}.scope-desc{font-size:16px}.cm-istat-l{font-size:15px}.cm-proj-desc,.cm-proj-list li{font-size:16px}.lic-core-s,.lic-zoom,.adv-item-hint,.lic-sp-sub,.lic-special button,.adv-cert-btn{font-size:15px}.arc-card .arc-en,.arc-stat-l{font-size:14px}.arc-desc,.arc-go{font-size:16px}.adv-item-meta,.profile-pos{font-size:15px}.profile-row,.comp-d{font-size:16px}.bs-step,.cinfo-key{font-size:15px}.contact-action-row>*,.btn-naver-blog{font-size:16px}.ccard>div,.lic-modal-footer,.series{font-size:15px}.cm-cap{font-size:16px}.v h3,.scope-desc,.wc>div>div:last-child{font-size:15px}.brand-story{font-size:16px}.wcm-footer{font-size:15px}.bs-foot,.ch{font-size:16px}.bs-fk{font-size:15px}.cinfo-grid{grid-template-columns:auto 1fr;gap:12px 20px}}
 /* ══ 인쇄(PDF 출력) — 흰 바탕 · 용지(@page)는 아래 #mm-page, 구간 · 방향은 「구간 고르기」 스크립트가 정함 ══ */
 @media print{
@@ -187,6 +202,7 @@ sub,sup{font-size:12px;line-height:0}.ch{margin-top:26px;color:var(--sub);font-s
   .adv-grid>*,#brand,#contact,.lic-grid,.cm-proj-grid>*{break-inside:avoid}.bs-foot{grid-template-columns:repeat(3,1fr);margin-top:3mm;font-size:8.3pt}#brand img{max-width:22mm}.cinfo-val,.cperson-nm{font-size:9.5pt}
   .list li{padding-bottom:1.5mm}.ser .sec-sub{display:block}
   .wc p,.wc div{font-size:7.9pt!important;line-height:1.42!important}.wc .wtitle{margin:0 0 2pt}.wc{gap:1mm 5mm;grid-template-columns:1.45fr 1fr;padding-top:1mm}.wc .wtag,.wc .wfoot *{font-size:7.5pt!important}.wc img{max-height:38mm}.ser{padding-bottom:1mm}.ser .sec-sub,.ser .sec-title{line-height:1.35}.ser .sec-title{font-size:10pt}
+  .cm-proj-tags{font-size:8.3pt;line-height:1.5}html.sp-l .cm-proj-tags{padding:2pt 0;margin-top:-2mm}
   html:not(.sp-on) #licenses{break-before:page}
   /* 구간 출력: 고르지 않은 것 숨김 · 구간마다 새 쪽 */
   #sp,.sp-x{display:none!important}html.sp-pg .sp-f{break-before:page!important}
@@ -233,7 +249,7 @@ window.addEventListener('afterprint',function(){if(t0!==null){document.title=t0;
 
 <main id="top">
 <!-- ══ 첫 화면 ══ -->
-<div class="hero"><div class="in"><svg class="fig" viewBox="14 18 124 101" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M40 52 96 22V120M96 22l28 24v18M40 52v68M22 62h58M22 104h58M32 44v76M62 74v46"/></svg>
+<div class="hero"><div class="in"><svg class="fig" viewBox="14 18 124 101" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M40 120V52L96 22l28 24v18M96 24v96M22 62h58M22 104h58M32 44v76M62 74v46"/></svg>
 <div class="who">ARCHITECT/ENGINEERS <span>Architect & Director — Daesung Architecture</span></div>
 <p class="est">EST. 1993 — IKSAN, JEONBUK KR · 자문 가능 · AVAILABLE</p>
 <h1>김만민</h1>
@@ -347,8 +363,8 @@ window.addEventListener('afterprint',function(){if(t0!==null){document.title=t0;
 <div>
 <div class="lic-sp-title">전북특별자치도 도지사 표창</div>
 <div class="lic-sp-sub">2026.12.17 · 주거복지 업무 유공</div>
-<button onclick="openAdvModal('award_jeonbuk_2026_12')">표창장 보기</button>
 </div>
+<button onclick="openAdvModal('award_jeonbuk_2026_12')">표창장 보기</button>
 </div>
 </div>
 
@@ -4294,9 +4310,8 @@ window.addEventListener('afterprint',function(){if(t0!==null){document.title=t0;
 <path d="M14 8 V124 M56 8 V124 M98 8 V124 M140 8 V124"></path>
 <path d="M8 34 H154 M8 68 H154 M8 102 H154"></path>
 </g>
-<path d="M40 52 L96 22 L96 118"></path>
-<path d="M96 22 L124 46 V64"></path>
-<path d="M40 52 V118"></path>
+<path d="M40 118 V52 L96 22 L124 46 V64"></path>
+<path d="M96 24 V118"></path>
 <path d="M20 118 H136"></path>
 <path d="M22 62 H80 M22 104 H80"></path>
 <path d="M32 44 V118 M62 74 V118"></path>
