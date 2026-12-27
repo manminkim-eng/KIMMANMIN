@@ -3,7 +3,7 @@
    김만민 건축사 — 대성건축사사무소
    ══════════════════════════════════════════════════════ */
 
-const CACHE_VERSION = 'manmin-v5.14';   /* 2026-12-26 전주 육상경기장 카드 — 컨소시엄 수주 CM 진행 중 · VE 수행 · 본사 지원 */
+const CACHE_VERSION = 'manmin-v5.15';   /* 2026-12-27 토목 59 가설흙막이 카드 · 구조토목 포털 6종(1.0.31) */
 /* §17-1 — 같은 origin(manminkim-eng.github.io)에 40여 개 도구 캐시가 있다. 홈페이지 캐시명은 manmin-v<숫자> 계열만이다
    (manmin-hub- · manmin-mech-portal- · manmin-arch-portal- 등 다른 도구 접두어는 제외) */
 const mmOwn = (k) => /^manmin-v\d/.test(k);
