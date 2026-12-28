@@ -242,7 +242,7 @@ window.addEventListener('afterprint',function(){if(t0!==null){document.title=t0;
     return y+'년';
   };
   function put(q,v){var a=document.querySelectorAll(q);for(var i=0;i<a.length;i++)a[i].textContent=v;}
-  function fill(){put('.mm-career',mmCareer());put('.mm-days',String(days()).replace(/(\d)(?=(\d{3})+$)/g,'$1,')+'일');}
+  function fill(){put('.mm-career',mmCareer());put('.mm-career-y',String(Math.floor(days()/365)));put('.mm-days',String(days()).replace(/(\d)(?=(\d{3})+$)/g,'$1,')+'일');}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fill);else fill();
 })();
 </script>
@@ -266,10 +266,10 @@ window.addEventListener('afterprint',function(){if(t0!==null){document.title=t0;
       </p>
 <div class="act"><a href="#tools-hub">웹 계산 도구</a><a href="#contact">자문 문의하기</a><a href="#expertise">전문분야 보기</a></div></div></div><div class="ground"></div>
 <div class="in facts"><div class="stats-row">
-<div class="stat-cell"><span class="stat-num" data-n="31">31+</span><span class="stat-lbl">년 경력 (1993~)</span><div class="stat-bar-wrap"><div class="stat-bar-fill"></div></div></div>
-<div class="stat-cell"><span class="stat-num" data-n="10">10+</span><span class="stat-lbl">여 종 국가자격</span><div class="stat-bar-wrap"><div class="stat-bar-fill"></div></div></div>
+<div class="stat-cell"><span class="stat-num"><span class="mm-career-y">32</span></span><span class="stat-lbl">년 경력 (1993~)</span><div class="stat-bar-wrap"><div class="stat-bar-fill"></div></div></div>
+<div class="stat-cell"><span class="stat-num" data-n="10">10+</span><span class="stat-lbl">종 국가자격</span><div class="stat-bar-wrap"><div class="stat-bar-fill"></div></div></div>
 <div class="stat-cell"><span class="stat-num" data-n="4">4+</span><span class="stat-lbl">건 공공기관 위촉</span><div class="stat-bar-wrap"><div class="stat-bar-fill"></div></div></div>
-<div class="stat-cell"><span class="stat-num" data-n="100">100%</span><span class="stat-lbl">% 신뢰 기반 실무</span><div class="stat-bar-wrap"><div class="stat-bar-fill"></div></div></div>
+<div class="stat-cell"><span class="stat-num" data-n="100">100%</span><span class="stat-lbl">신뢰 기반 실무</span><div class="stat-bar-wrap"><div class="stat-bar-fill"></div></div></div>
 </div><div class="spec"><div class="spec-row"><span class="spec-k">Career</span><span class="spec-v"><span class="mm-career">32년</span> (1993~현재)</span></div><div class="spec-row"><span class="spec-k">License</span><span class="spec-v">건축사 #20072</span></div><div class="spec-row"><span class="spec-k">Cert.</span><span class="spec-v">10여 종 보유</span></div><div class="spec-row"><span class="spec-k">Specialty</span><span class="spec-v">건축 · 구조 · 기계설비 · 소방 · 토목</span></div><div class="spec-row"><span class="spec-k">VE</span><span class="spec-v">CVS · VMP</span></div><div class="spec-row"><span class="spec-k">Status</span><span class="spec-v cy"><i aria-hidden="true" class="pl-dot"></i>자문 가능</span></div></div></div>
 
 <!-- ══ 전문분야 ══ -->
