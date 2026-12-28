@@ -3,7 +3,7 @@
    김만민 건축사 — 대성건축사사무소
    ══════════════════════════════════════════════════════ */
 
-const CACHE_VERSION = 'manmin-v5.16';   /* 2026-12-28 59 v6.1.1 · 롱폼 · AI 오디오 · 52 v6.1.17 · 구조토목 포털 1.0.32 · 경력 32년 */
+const CACHE_VERSION = 'manmin-v5.17';   /* 2026-12-28 만화 쇼츠 단추 17 · 18 · 19화(43 · 21 · 04) · 공개된 3편 예약 표시 정리 */
 /* §17-1 — 같은 origin(manminkim-eng.github.io)에 40여 개 도구 캐시가 있다. 홈페이지 캐시명은 manmin-v<숫자> 계열만이다
    (manmin-hub- · manmin-mech-portal- · manmin-arch-portal- 등 다른 도구 접두어는 제외) */
 const mmOwn = (k) => /^manmin-v\d/.test(k);
