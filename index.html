@@ -181,6 +181,10 @@ details:not([open])>summary .de{display:-webkit-box;-webkit-box-orient:vertical;
 html[data-ch=home] main>:is(#expertise,#licenses,#scope,#cm-projects,#tools-hub,#youtube,#advisory){display:none}
 html[data-ch=expertise] main>:not(#expertise),html[data-ch=licenses] main>:not(#licenses),html[data-ch=scope] main>:not(#scope),html[data-ch=cm-projects] main>:not(#cm-projects),html[data-ch=tools-hub] main>:not(#tools-hub),html[data-ch=youtube] main>:not(#youtube),html[data-ch=advisory] main>:not(#advisory){display:none}
 nav a[aria-current]{box-shadow:inset 0 -3px var(--y)}main:focus,main>section:focus{outline:0}}
+/* 하위 메뉴 — 마우스 PC 는 펼침 목록. 휴대폰 · 태블릿은 자격현황만 메뉴 아래 한 줄(개발웹 · 유튜브는 구간 맨 위 거르기 단추가 있음) */
+.mn{display:flex}.sub .sw{margin-right:9px}.bar [id]{scroll-margin-top:999px}.sub{display:none}
+@media screen and (min-width:1001px) and (hover:hover){.mn{position:relative}.sub{position:absolute;top:100%;left:-16px;padding-top:9.25px}.mn:not(.shut):is(:hover,:focus-within) .sub{display:block}.sub a{display:block;padding:11px 18px;background:#fff;color:var(--ink);border:1px solid var(--line);border-top:0}.sub a:is(:hover,:focus-visible){background:var(--paper);color:var(--link)}}
+@media screen and (max-width:1000px),screen and (hover:none){html[data-ch=licenses]{scroll-padding-top:148px}html[data-ch=licenses] header{padding-bottom:44px}html[data-ch=licenses] .lk{display:flex;position:absolute;left:0;right:0;bottom:0;height:44px;padding:0 var(--g);gap:20px;align-items:center;background:#fff;border-bottom:1px solid var(--line)}.lk a{padding:12px 0;color:var(--ink);font-size:15px}}
 /* ══ 인쇄(PDF 출력) — 흰 바탕 · 용지(@page)는 아래 #mm-page, 구간 · 방향은 「구간 고르기」 스크립트가 정함 ══ */
 @media print{
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -235,7 +239,7 @@ nav a[aria-current]{box-shadow:inset 0 -3px var(--y)}main:focus,main>section:foc
   function id(){try{return decodeURIComponent(location.hash.slice(1))}catch(e){return ''}}
   function chapter(){   /* 도구 카드 주소(#card-…)처럼 구간 안을 가리키면 그 구간 */
     var i=id(),e=i&&D.getElementById(i),s=e&&e.closest('main>section');
-    if(!e&&D.readyState==='loading')return CH.indexOf(i)>-1?i:/^card-(portfolio|cmve|career)$/.test(i)?'licenses':/^(card-|webdev$)/.test(i)?'tools-hub':'home';
+    if(!e&&D.readyState==='loading')return CH.indexOf(i)>-1?i:/^card-(portfolio|cmve|career)$/.test(i)?'licenses':/^(card-|webdev$|tools-hub-)/.test(i)?'tools-hub':/^youtube-/.test(i)?'youtube':'home';
     return s&&CH.indexOf(s.id)>-1?s.id:'home';
   }
   function show(){
@@ -243,25 +247,38 @@ nav a[aria-current]{box-shadow:inset 0 -3px var(--y)}main:focus,main>section:foc
     D.querySelectorAll('#nav nav a').forEach(function(a){
       if(a.getAttribute('href')!=='#'+c){a.removeAttribute('aria-current');return}
       a.setAttribute('aria-current','page');t=a.textContent;
-      var n=a.parentNode,r=a.getBoundingClientRect(),b=n.getBoundingClientRect();   /* 휴대폰 메뉴 줄에서 누른 단추가 보이게 */
+      var n=a.closest('nav'),r=a.getBoundingClientRect(),b=n.getBoundingClientRect();   /* 휴대폰 메뉴 줄에서 누른 단추가 보이게 */
       n.scrollLeft+=r.left-b.left-(b.width-r.width)/2;
     });
     D.title=t?t+' — 김만민 건축사':T;
     return c;
   }
   show();   /* 그리기 전에 정해 깜박임을 막음 */
-  D.addEventListener('DOMContentLoaded',show);
+  /* 공종 거르기: 하위 메뉴 주소(#tools-hub-fire)면 그 공종, 메뉴 자체를 누르면 전체 */
+  function on(k){return D.querySelector('.bar[data-for='+k+'] button[aria-pressed=true]')}
+  function pick(e,c,m){
+    if(m)for(var k in m)D.querySelector('.bar[data-for='+k+'] [data-f='+m[k]+']').click();
+    else if(e&&e.closest('.bar'))e.click();
+    else if(e&&e.id===c&&(m=e.querySelector('.bar [data-f=all]')))m.click();
+  }
+  D.addEventListener('DOMContentLoaded',function(){var c=show();pick(D.getElementById(id()),c)});
   addEventListener('popstate',function(){clearTimeout(tm);show()});   /* 뒤로 · 앞으로: 브라우저가 자리를 되돌리기 전에 구간을 먼저 바꿈 */
   /* 보던 자리를 방문 기록에 적어 두었다가 뒤로 · 앞으로 때 그 자리로 */
-  function keep(){clearTimeout(tm);try{history.replaceState(Object.assign({},history.state,{mmY:Math.round(scrollY)}),'')}catch(e){}}   /* 막히면 자리만 못 되돌림 */
+  function keep(){clearTimeout(tm);try{history.replaceState(Object.assign({},history.state,{mmY:Math.round(scrollY),mmF:{tl:on('tl').dataset.f,vl:on('vl').dataset.f}}),'')}catch(e){}}   /* 막히면 자리만 못 되돌림 */
   addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(keep,200)},{passive:true});
-  addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a[href^="#"]'))keep()},true);
+  addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]'),m=a&&a.closest('.sub');if(!a)return;keep();
+    if(m)m.parentNode.classList.add('shut');
+    if(a.getAttribute('href')===location.hash)pick(D.getElementById(id()),chapter())},true);
+  addEventListener('click',function(e){if(e.isTrusted&&e.target.closest&&e.target.closest('.bar'))keep()});   /* 손으로 거른 공종도 적어 둠 */
+  addEventListener('keydown',function(e){if(e.key==='Tab')D.querySelectorAll('.shut').forEach(function(m){m.classList.remove('shut')})});
+  addEventListener('mouseover',function(e){D.querySelectorAll('.shut').forEach(function(m){if(!m.contains(e.target))m.classList.remove('shut')})});
   addEventListener('hashchange',function(){
     var c=show(),i=id(),e=i&&D.getElementById(i),y=history.state&&history.state.mmY,f=e&&e.tagName==='SECTION'?e:D.getElementById(c==='home'?'top':c);
     [['licModal','closeLicModal'],['advModal','closeAdvModal'],['wcImgModal','closeWcImg']].forEach(function(m){if(D.getElementById(m[0]).classList.contains('open'))window[m[1]]()});
+    pick(e,c,y!=null&&history.state.mmF);
     f.tabIndex=-1;f.focus({preventScroll:true});   /* 키보드 · 화면낭독기가 새 구간에서 이어지게 */
     if(y!=null)setTimeout(function(){scrollTo({top:y,behavior:'instant'})},0);   /* 적어 둔 자리가 있으면 뒤로 · 앞으로, 없으면 새로 연 구간 */
-    else if(!e||i===c||i==='top')scrollTo({top:0,behavior:'instant'});
+    else if(!e||i===c||i==='top'||e.closest('.bar'))scrollTo({top:0,behavior:'instant'});
     else setTimeout(function(){e.scrollIntoView({behavior:'instant'})},0);
   });
 })();
@@ -293,7 +310,7 @@ window.addEventListener('afterprint',function(){if(t0!==null){document.title=t0;
 </head>
 <body>
 <header id="nav"><div class="in"><a class="lo" href="#top" aria-label="홈으로 — 김만민 건축사"><img src="./images01/만민로고.png" alt="" width="512" height="512">김만민 건축사</a>
-<nav aria-label="주 메뉴"><a href="#expertise">전문분야</a><a href="#licenses">자격현황</a><a href="#scope">프로젝트</a><a href="#cm-projects">CM실적</a><a href="#tools-hub">개발웹</a><a href="#youtube">유튜브</a><a href="#advisory">자문활동</a></nav>
+<nav aria-label="주 메뉴"><a href="#expertise">전문분야</a><span class="mn"><a href="#licenses">자격현황</a><span class="sub lk"><a href="https://manminkim-eng.github.io/KIMMANMIN-portfolio/" target="_blank" rel="noopener noreferrer" title="건축 포트폴리오 (새 창)">포트폴리오 ↗</a><a href="https://manminkim-eng.github.io/26CM-VE-KIMMANMIN/" target="_blank" rel="noopener noreferrer" title="건설사업관리 · 가치공학 (새 창)">CM · VE ↗</a><a href="https://manminkim-eng.github.io/career/" target="_blank" rel="noopener noreferrer" title="경력 종합 대시보드 (새 창)">경력종합 ↗</a></span></span><a href="#scope">프로젝트</a><a href="#cm-projects">CM실적</a><span class="mn"><a href="#tools-hub">개발웹</a><span class="sub"><a href="#tools-hub-arch"><i class="sw arch"></i>건축</a><a href="#tools-hub-struct"><i class="sw struct"></i>구조</a><a href="#tools-hub-mech"><i class="sw mech"></i>기계</a><a href="#tools-hub-fire"><i class="sw fire"></i>소방</a><a href="#tools-hub-civil"><i class="sw civil"></i>토목</a></span></span><span class="mn"><a href="#youtube">유튜브</a><span class="sub"><a href="#youtube-arch"><i class="sw arch"></i>건축</a><a href="#youtube-struct"><i class="sw struct"></i>구조</a><a href="#youtube-mech"><i class="sw mech"></i>기계</a><a href="#youtube-fire"><i class="sw fire"></i>소방</a><a href="#youtube-civil"><i class="sw civil"></i>토목</a></span></span><a href="#advisory">자문활동</a></nav>
 </div></header>
 
 <main id="top">
@@ -666,7 +683,7 @@ window.addEventListener('afterprint',function(){if(t0!==null){document.title=t0;
 <div class="sec-eyebrow">Engineering Tools Navigator</div>
 <h2 class="sec-title">공종별 <span class="hl">웹 계산 도구</span> 한눈에 찾기</h2>
 <p class="sec-sub">건축 · 구조 · 기계설비 · 소방 · 토목 — 계산 도구와 월간 법규 검토를 바로 선택하세요</p>
-<p class="sec-sub">건축 · 구조 · 기계설비 · 소방 · 토목 — 현장 경험 <span class="mm-career">32년</span>을 코드로 담은 멀티 엔지니어링 웹 시리즈</p></div><div class="inner"><div class="bar" role="group" aria-label="공종으로 거르기" data-for="tl"><button type="button" aria-pressed="true" data-f="all">전체 <em>51</em></button><button type="button" aria-pressed="false" data-f="arch"><i class="sw arch"></i>건축 <em>22</em></button><button type="button" aria-pressed="false" data-f="struct"><i class="sw struct"></i>구조 <em>3</em></button><button type="button" aria-pressed="false" data-f="mech"><i class="sw mech"></i>기계 <em>10</em></button><button type="button" aria-pressed="false" data-f="fire"><i class="sw fire"></i>소방 <em>11</em></button><button type="button" aria-pressed="false" data-f="civil"><i class="sw civil"></i>토목 <em>5</em></button></div><ul class="list" id="tl">
+<p class="sec-sub">건축 · 구조 · 기계설비 · 소방 · 토목 — 현장 경험 <span class="mm-career">32년</span>을 코드로 담은 멀티 엔지니어링 웹 시리즈</p></div><div class="inner"><div class="bar" role="group" aria-label="공종으로 거르기" data-for="tl"><button type="button" aria-pressed="true" data-f="all">전체 <em>51</em></button><button type="button" aria-pressed="false" data-f="arch" id="tools-hub-arch"><i class="sw arch"></i>건축 <em>22</em></button><button type="button" aria-pressed="false" data-f="struct" id="tools-hub-struct"><i class="sw struct"></i>구조 <em>3</em></button><button type="button" aria-pressed="false" data-f="mech" id="tools-hub-mech"><i class="sw mech"></i>기계 <em>10</em></button><button type="button" aria-pressed="false" data-f="fire" id="tools-hub-fire"><i class="sw fire"></i>소방 <em>11</em></button><button type="button" aria-pressed="false" data-f="civil" id="tools-hub-civil"><i class="sw civil"></i>토목 <em>5</em></button></div><ul class="list" id="tl">
 <li data-k="arch"><details id="card-arch-fee"><summary><i class="sw arch"></i><span class="no">A-01</span><b>건축사 대가</b><span class="de">공공건축 설계·감리 업무 대가 자동 산출</span><span class="tg">ARCH FEE</span><span class="go"></span></summary><div class="ser">
 <div class="sec-eyebrow">건축사 업무 대가 산정</div>
 <h2 class="sec-title">공공건축 설계·감리 대가를 자동으로 산출하는 <span class="hl">웹 계산 도구</span></h2>
@@ -4095,7 +4112,7 @@ window.addEventListener('afterprint',function(){if(t0!==null){document.title=t0;
 <div class="sec-eyebrow">YouTube Channel</div>
 <h2 class="sec-title">건축 · 구조 · 기계 · 소방 · 토목 실무를 담은 <span class="hl">유튜브 채널</span></h2>
 <p class="sec-sub">건축설계 실무 ·  기계설비 · 소방설비 계산 · 토목 엔지니어링 | 32년 현장 경험을 영상으로 공유합니다</p>
-</div><div class="inner"><div class="bar" role="group" aria-label="공종으로 거르기" data-for="vl"><button type="button" aria-pressed="true" data-f="all">전체 <em>53</em></button><button type="button" aria-pressed="false" data-f="arch"><i class="sw arch"></i>건축 <em>26</em></button><button type="button" aria-pressed="false" data-f="struct"><i class="sw struct"></i>구조 <em>3</em></button><button type="button" aria-pressed="false" data-f="mech"><i class="sw mech"></i>기계 <em>9</em></button><button type="button" aria-pressed="false" data-f="fire"><i class="sw fire"></i>소방 <em>11</em></button><button type="button" aria-pressed="false" data-f="civil"><i class="sw civil"></i>토목 <em>4</em></button></div><ul class="vids" id="vl">
+</div><div class="inner"><div class="bar" role="group" aria-label="공종으로 거르기" data-for="vl"><button type="button" aria-pressed="true" data-f="all">전체 <em>53</em></button><button type="button" aria-pressed="false" data-f="arch" id="youtube-arch"><i class="sw arch"></i>건축 <em>26</em></button><button type="button" aria-pressed="false" data-f="struct" id="youtube-struct"><i class="sw struct"></i>구조 <em>3</em></button><button type="button" aria-pressed="false" data-f="mech" id="youtube-mech"><i class="sw mech"></i>기계 <em>9</em></button><button type="button" aria-pressed="false" data-f="fire" id="youtube-fire"><i class="sw fire"></i>소방 <em>11</em></button><button type="button" aria-pressed="false" data-f="civil" id="youtube-civil"><i class="sw civil"></i>토목 <em>4</em></button></div><ul class="vids" id="vl">
 <li data-k="arch"><a class="v" href="https://youtu.be/1A03X_H5esU" target="_blank" rel="noopener"><span class="th"><img alt="김만민 건축사 전문 기술 역량 분석 보고서 NotebookLM AI 영상 썸네일" decoding="async" loading="lazy" src="https://img.youtube.com/vi/1A03X_H5esU/mqdefault.jpg"/></span><i class="sw arch"></i><h3>김만민 건축사 — 전문 기술 역량 분석 보고서<br/><span>건설 전 생애주기를 아우르는 30년 통합 솔루션</span></h3></a><details><summary>영상 설명</summary><p class="chips"><span>전문역량 보고서</span><span>NotebookLM AI</span></p><div class="yt-cat">건축 · 전문 기술 역량 분석 · AI 보고서</div><p class="yt-desc">건설 전 생애주기를 아우르는 통합 솔루션 전문가 김만민 건축사의 역량을 AI(NotebookLM)가 심층 분석한 보고서 영상. 30년 현장 실무 경력, 건축사+CVS 이중 정체성, 건축·기계·소방·품질·토목 전 분야 특급 등급 보유, VE 20건 이상, 안전진단 780건 이상 수행, 익산시·전북도 자문위원 등 대형 복합 프로젝트 총괄 PM으로서의 종합 가치를 분석합니다.</p><div class="yt-meta">
 <span>건축 · 역량분석</span><span class="yt-meta-sep"></span>
 <a href="https://youtu.be/1A03X_H5esU" onclick="event.stopPropagation()" rel="noopener" target="_blank">영상 바로가기 <span class="btn-arw">→</span></a>
