@@ -176,6 +176,12 @@ details:not([open])>summary .de{display:-webkit-box;-webkit-box-orient:vertical;
 @media screen and (max-width:760px){.adv-cert-btns{display:grid;grid-template-columns:repeat(2,minmax(0,160px))}.adv-cert-btn{width:auto}}
 @media screen and (max-width:359px){.act{grid-template-columns:1fr}}
 @media screen and (max-width:760px){:root{--sub:#3b4569}.list b{font-size:17px}.who span,.stat-lbl{font-size:15px}.spec-row{font-size:16px}.spec-k,.sec-eyebrow,.contact-pre{font-size:15px}.bar button{font-size:16px}.bar em{font-size:15px}.no{font-size:14px}.de,.go{font-size:15px}[open]>summary .tg{font-size:14px}.ser .sec-sub{font-size:16px}.wtag,.cm-tag,.chips span{font-size:14px}.wdesc{font-size:16px}.f,.wfoot,.wcard-btn-group a{font-size:15px}.v h3{font-size:16px}.vids summary,.yt-desc,.yt-cat,.yt-meta{font-size:15px}.exp-icon,.exp-tag{font-size:14px}.exp-body{font-size:16px}.scope-en,.cm-proj-en,.cm-proj-id,.cm-proj-badge,.lic-en,.adv-item-en,.adv-region-en,.arc-en,.cm-intro-label{font-size:14px}.scope-desc{font-size:16px}.cm-istat-l{font-size:15px}.cm-proj-desc,.cm-proj-list li{font-size:16px}.lic-core-s,.lic-zoom,.adv-item-hint,.lic-sp-sub,.lic-special button,.adv-cert-btn{font-size:15px}.arc-card .arc-en,.arc-stat-l{font-size:14px}.arc-desc,.arc-go{font-size:16px}.adv-item-meta,.profile-pos{font-size:15px}.profile-row,.comp-d{font-size:16px}.bs-step,.cinfo-key{font-size:15px}.contact-action-row>*,.btn-naver-blog{font-size:16px}.ccard>div,.lic-modal-footer,.series{font-size:15px}.cm-cap{font-size:16px}.v h3,.scope-desc,.wc>div>div:last-child{font-size:15px}.brand-story{font-size:16px}.wcm-footer{font-size:15px}.bs-foot,.ch{font-size:16px}.bs-fk{font-size:15px}.cinfo-grid{grid-template-columns:auto 1fr;gap:12px 20px}}
+/* ══ 챕터 화면 — 메뉴 7개가 저마다 한 화면(PC · 휴대폰 같음). 인쇄는 한 페이지 그대로. 1px 은 짧은 챕터에서도 스크롤 막대를 남겨 화면이 좌우로 흔들리지 않게 함. 값(data-ch)은 #mm-chapter 스크립트가 정함 ══ */
+@media screen{html[data-ch] body{display:flex;flex-direction:column;min-height:calc(100vh + 1px);min-height:calc(100svh + 1px)}html[data-ch] main{flex:1 0 auto}
+html[data-ch=home] main>:is(#expertise,#licenses,#scope,#cm-projects,#tools-hub,#youtube,#advisory){display:none}
+html[data-ch=expertise] main>:not(#expertise),html[data-ch=licenses] main>:not(#licenses),html[data-ch=scope] main>:not(#scope),html[data-ch=cm-projects] main>:not(#cm-projects),html[data-ch=tools-hub] main>:not(#tools-hub),html[data-ch=youtube] main>:not(#youtube),html[data-ch=advisory] main>:not(#advisory){display:none}
+nav a[aria-current]{box-shadow:inset 0 -3px var(--y)}main:focus,main>section:focus{outline:0}.fl{display:flex;gap:18px}.fl a,.fl button{padding:0;border:0;background:none;text-decoration:underline;text-underline-offset:3px}}
+@media print{.fl{display:none}}
 /* ══ 인쇄(PDF 출력) — 흰 바탕 · 용지(@page)는 아래 #mm-page, 구간 · 방향은 「구간 고르기」 스크립트가 정함 ══ */
 @media print{
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -222,6 +228,45 @@ details:not([open])>summary .de{display:-webkit-box;-webkit-box-orient:vertical;
 @media(max-width:560px){#sp .l{grid-template-columns:1fr 1fr}#sp #spG{margin-left:0;flex:1}}
 </style>
 <style id="mm-page">@media print{@page{size:A4 portrait;margin:14mm 12mm 22mm 14mm}}</style>
+<!-- 챕터 화면(2026-12-30) — 주소의 # 값으로 보일 구간을 고름. 메뉴에 있는 구간 = 챕터, 나머지(소개 · 프로필 · 브랜드 · 연락처) = 첫 화면. 메뉴를 더하면 아래 CH 와 위 CSS 를 함께 고칠 것 -->
+<script id="mm-chapter">
+(function(){
+  var CH=['expertise','licenses','scope','cm-projects','tools-hub','youtube','advisory'];
+  var D=document,H=D.documentElement,T=D.title,tm=0;
+  function id(){try{return decodeURIComponent(location.hash.slice(1))}catch(e){return ''}}
+  function chapter(){   /* 도구 카드 주소(#card-…)처럼 구간 안을 가리키면 그 구간 */
+    var i=id(),e=i&&D.getElementById(i),s=e&&e.closest('main>section');
+    if(!e&&D.readyState==='loading')return CH.indexOf(i)>-1?i:/^card-(portfolio|cmve|career)$/.test(i)?'licenses':/^(card-|webdev$)/.test(i)?'tools-hub':'home';
+    return s&&CH.indexOf(s.id)>-1?s.id:'home';
+  }
+  function show(){
+    var c=H.dataset.ch=chapter(),t='';
+    D.querySelectorAll('#nav nav a').forEach(function(a){
+      if(a.getAttribute('href')!=='#'+c){a.removeAttribute('aria-current');return}
+      a.setAttribute('aria-current','page');t=a.textContent;
+      var n=a.parentNode,r=a.getBoundingClientRect(),b=n.getBoundingClientRect();   /* 휴대폰 메뉴 줄에서 누른 단추가 보이게 */
+      n.scrollLeft+=r.left-b.left-(b.width-r.width)/2;
+    });
+    D.title=t?t+' — 김만민 건축사':T;
+    return c;
+  }
+  show();   /* 그리기 전에 정해 깜박임을 막음 */
+  D.addEventListener('DOMContentLoaded',show);
+  addEventListener('popstate',function(){clearTimeout(tm);show()});   /* 뒤로 · 앞으로: 브라우저가 자리를 되돌리기 전에 구간을 먼저 바꿈 */
+  /* 보던 자리를 방문 기록에 적어 두었다가 뒤로 · 앞으로 때 그 자리로 */
+  function keep(){clearTimeout(tm);try{history.replaceState(Object.assign({},history.state,{mmY:Math.round(scrollY)}),'')}catch(e){}}   /* 막히면 자리만 못 되돌림 */
+  addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(keep,200)},{passive:true});
+  addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a[href^="#"]'))keep()},true);
+  addEventListener('hashchange',function(){
+    var c=show(),i=id(),e=i&&D.getElementById(i),y=history.state&&history.state.mmY,f=e&&e.tagName==='SECTION'?e:D.getElementById(c==='home'?'top':c);
+    [['licModal','closeLicModal'],['advModal','closeAdvModal'],['wcImgModal','closeWcImg']].forEach(function(m){if(D.getElementById(m[0]).classList.contains('open'))window[m[1]]()});
+    f.tabIndex=-1;f.focus({preventScroll:true});   /* 키보드 · 화면낭독기가 새 구간에서 이어지게 */
+    if(y!=null)setTimeout(function(){scrollTo({top:y,behavior:'instant'})},0);   /* 적어 둔 자리가 있으면 뒤로 · 앞으로, 없으면 새로 연 구간 */
+    else if(!e||i===c||i==='top')scrollTo({top:0,behavior:'instant'});
+    else setTimeout(function(){e.scrollIntoView({behavior:'instant'})},0);
+  });
+})();
+</script>
 <script id="mm-print-hp-name">
 /* MM-PRINT 홈피판 — PDF 저장 기본 이름: 김만민건축사_포트폴리오[_구간]_YYYYMMDD (인쇄 동안만 제목 교체, 끝나면 원래대로) */
 (function(){var t0=null;function p(n){return (n<10?'0':'')+n;}
@@ -4385,7 +4430,7 @@ window.addEventListener('afterprint',function(){if(t0!==null){document.title=t0;
 <div class="sec-hd">
 <div class="sec-eyebrow">Brand Concept · Derivation</div>
 <h2 class="sec-title">이름을 <span class="hl">구조</span>로 세운다</h2>
-<p class="sec-sub">김만민 세 글자의 자모를 건축 부재로 치환해 세운 마크 — 아래 모든 계산 도구의 아이콘과 헤더 배지가 이 마크에서 나옵니다</p>
+<p class="sec-sub">김만민 세 글자의 자모를 건축 부재로 치환해 세운 마크 — 모든 계산 도구의 아이콘과 헤더 배지가 이 마크에서 나옵니다</p>
 </div>
 <div class="inner">
 
@@ -4561,6 +4606,7 @@ window.addEventListener('afterprint',function(){if(t0!==null){document.title=t0;
 </main>
 <footer>
 <span class="foot-l">© 2026 김만민 건축사 / (주)대성건축사사무소 — All rights reserved <span class="foot-ver">MANMIN PORTAL v3.0</span></span>
+<span class="fl"><a href="#contact">연락처</a><button type="button" onclick="printPortfolio()">PDF 출력</button></span>
 <span class="foot-r">건축사 면허 <span class="acc">#20072</span> · 익산시 건축위원회 위원</span>
 </footer>
 
