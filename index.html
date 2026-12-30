@@ -186,6 +186,13 @@ nav a[aria-current]{box-shadow:inset 0 -3px var(--y)}main:focus,main>section:foc
 @supports(grid-template-rows:subgrid){@media screen and (min-width:1001px){html[data-ch=expertise] main{display:flex;flex-direction:column}#expertise{flex:1;display:flex;flex-direction:column;padding-block:clamp(30px,5vh,64px)}#expertise>*{width:100%;box-sizing:border-box}#expertise .inner{flex:1;display:flex}.exp-grid{flex:1;grid-template-rows:auto minmax(104px,1fr) repeat(4,auto)}.exp-card{display:grid;grid-row:span 6;grid-template-rows:subgrid;padding-bottom:0}.exp-fig{display:block;width:100%;height:100%;min-height:0;contain:size;margin:0;padding-block:8px;box-sizing:border-box}
 .exp-icon,.exp-tag{font-size:clamp(13px,1.6vh,16px)}.exp-big{font-size:clamp(28px,4.4vh,46px)}.exp-title{font-size:clamp(17px,2.4vh,24px)}.exp-body{font-size:clamp(15px,1.9vh,19px);line-height:1.6}.exp-tag{margin-top:6px}}}
 @media screen and (max-height:849px){.exp-fig .t{display:none}}
+/* 자문활동 하단 포상 */
+.aw{display:grid;grid-template-columns:1fr 1fr;gap:20px 36px}.aw a{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;border-top:2px solid var(--ink);padding-top:16px;color:inherit;text-decoration:none}.aw img{display:block;height:var(--awh,190px);width:auto;border:1px solid var(--line);background:#fff}.aw small{display:block;font-size:14px;color:var(--sub)}.aw b{display:block;font-size:20px;line-height:1.35;margin:4px 0;color:var(--ink)}.aw i{font-style:normal;display:block;margin-top:10px;font-size:14px;font-weight:600;color:var(--link)}
+@media screen and (max-width:760px){.aw{grid-template-columns:1fr}.aw a{gap:16px}.aw img{height:150px}.aw b{font-size:18px}.aw small,.aw i{font-size:15px}}
+@media print{.aw{gap:4mm 7mm}.aw a{break-inside:avoid;gap:4mm;padding-top:3mm;border-top-width:1px}.aw img{height:38mm}.aw b{font-size:10.5pt}.aw small{font-size:8.3pt}.aw i{display:none}}
+.aw-h{font-size:20px;font-weight:700;margin:34px 0 12px}.adv-item-hint a{color:inherit;text-decoration:none;display:inline-block;padding:12px 0;margin:-12px 0}.adv-item-hint a+a{padding-left:8px}.adv-item-hint{white-space:nowrap}
+@media screen and (min-width:1001px){#advisory{padding-block:clamp(24px,5vh,64px)}#advisory .aw{--awh:clamp(100px,calc(100vh - 700px),500px)}.aw-h{margin:clamp(10px,3vh,34px) 0 8px}}
+@media screen and (min-width:1001px) and (max-height:849px){#advisory .adv-item{padding-block:7px}#advisory .aw a{padding-top:10px}#advisory .aw i{margin-top:2px}#advisory .sec-hd{margin-bottom:12px}}
 /* 맨 아래 띠 높이 = 머리의 2/3 (PC 40 · 휴대폰 60). 휴대폰은 저작권 · 면허 두 줄만 */
 @media screen{footer{padding-block:8px;line-height:24px}}
 @media screen and (max-width:1000px){footer{padding-block:9px;gap:0 30px;line-height:21px}}
@@ -4359,7 +4366,7 @@ window.addEventListener('afterprint',function(){if(t0!==null){document.title=t0;
 <div class="adv-item-en">Member, Iksan City Architectural Committee</div>
 <div class="adv-item-meta">
 <span class="adv-item-period">2021.08 ~ 2024.07 · 재위촉 2024.08 ~ 2027.07</span>
-<span class="adv-item-hint">위촉장</span>
+<span class="adv-item-hint"><a href="images01/advisory/위촉장_익산시_2021_08.webp" aria-label="익산시 건축위원회 위원 위촉장 2021" onclick="event.stopPropagation();openAdvModal('iksan_2021_08');return false">위촉장 2021</a><a href="images01/advisory/위촉장_익산시_2024_08.webp" aria-label="익산시 건축위원회 위원 위촉장 2024" onclick="event.stopPropagation();openAdvModal('iksan_2024_08');return false">2024</a></span>
 </div>
 </div>
 <div class="adv-item" onclick="openAdvModal('iksan_2025_05')" title="위촉장 보기">
@@ -4367,15 +4374,9 @@ window.addEventListener('afterprint',function(){if(t0!==null){document.title=t0;
 <div class="adv-item-en">Advisor, Iksan City Regional Architectural Safety Center</div>
 <div class="adv-item-meta">
 <span class="adv-item-period">2025.05 ~ 2027.05</span>
-<span class="adv-item-hint">위촉장</span>
+<span class="adv-item-hint"><a href="images01/advisory/위촉장_익산시_2025_05.webp" aria-label="익산시 지역건축안전센터 건축안전자문단 위원 위촉장" onclick="event.stopPropagation();openAdvModal('iksan_2025_05');return false">위촉장</a></span>
 </div>
 </div>
-</div>
-
-<div class="adv-cert-btns">
-<button class="adv-cert-btn" onclick="openAdvModal('iksan_2021_08')">건축위원회 2021</button>
-<button class="adv-cert-btn" onclick="openAdvModal('iksan_2024_08')">건축위원회 2024</button>
-<button class="adv-cert-btn" onclick="openAdvModal('iksan_2025_05')">안전센터 2025</button>
 </div>
 </div>
 
@@ -4389,7 +4390,7 @@ window.addEventListener('afterprint',function(){if(t0!==null){document.title=t0;
 <div class="adv-item-en">Jeonbuk Province Multi-Family Housing Technical Advisory</div>
 <div class="adv-item-meta">
 <span class="adv-item-period">2023.01 ~ 2025.01</span>
-<span class="adv-item-hint">위촉장</span>
+<span class="adv-item-hint"><a href="images01/advisory/위촉장_전북_2023_01.webp" aria-label="전라북도 공동주택 기술자문단 자문위원 위촉장" onclick="event.stopPropagation();openAdvModal('jeonbuk_2023_01');return false">위촉장</a></span>
 </div>
 </div>
 <div class="adv-item" onclick="openAdvModal('jeonbuk_2025_01')" title="위촉장 보기">
@@ -4397,16 +4398,16 @@ window.addEventListener('afterprint',function(){if(t0!==null){document.title=t0;
 <div class="adv-item-en">Jeonbuk Special Self-Governing Province Technical Advisory</div>
 <div class="adv-item-meta">
 <span class="adv-item-period">2025.02 ~ 2027.01</span>
-<span class="adv-item-hint">위촉장</span>
+<span class="adv-item-hint"><a href="images01/advisory/위촉장_전북_2025_01.webp" aria-label="전북특별자치도 기술자문단 자문위원 위촉장" onclick="event.stopPropagation();openAdvModal('jeonbuk_2025_01');return false">위촉장</a></span>
 </div>
 </div>
 </div>
-
-<div class="adv-cert-btns">
-<button class="adv-cert-btn" onclick="openAdvModal('jeonbuk_2023_01')">전라북도 2023</button>
-<button class="adv-cert-btn" onclick="openAdvModal('jeonbuk_2025_01')">전북특별자치도 2025</button>
 </div>
 </div>
+<h3 class="aw-h">포상</h3>
+<div class="aw">
+<a href="images01/advisory/표창패_익산_2026_12.webp" onclick="openAdvModal('award_iksan_2026_12');return false"><img src="images01/advisory/표창패_익산_2026_12.webp" alt="" width="1100" height="1364" loading="lazy" decoding="async"><span><small>2026.12.29</small><b>익산시장 표창</b><small>시정발전 유공</small><i>표창패 보기</i></span></a>
+<a href="images01/advisory/표창장_전북_2026_12.webp" onclick="openAdvModal('award_jeonbuk_2026_12');return false"><img src="images01/advisory/표창장_전북_2026_12.webp" alt="" width="1100" height="1567" loading="lazy" decoding="async"><span><small>2026.12.17</small><b>전북특별자치도 도지사 표창</b><small>주거복지 업무 유공</small><i>표창장 보기</i></span></a>
 </div>
 </div>
 </section>
