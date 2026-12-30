@@ -252,8 +252,12 @@ nav a[aria-current]{box-shadow:inset 0 -3px var(--y)}main:focus,main>section:foc
 <script id="mm-chapter">
 (function(){
   var CH=['expertise','licenses','scope','cm-projects','tools-hub','youtube','advisory'];
-  var D=document,H=D.documentElement,T=D.title,tm=0;
+  var D=document,H=D.documentElement,T=D.title,tm=0,mv=0;
   function id(){try{return decodeURIComponent(location.hash.slice(1))}catch(e){return ''}}
+  if(!(window.CSS&&CSS.supports&&CSS.supports('selector(:is(a,b))'))){   /* 구간을 숨기는 CSS 를 모르는 옛 브라우저는 예전처럼 한 페이지, 하위 메뉴의 공종 거르기만 */
+    var old=function(){var e=D.getElementById(id());if(e&&e.closest('.bar'))e.click()};
+    D.addEventListener('DOMContentLoaded',old);addEventListener('hashchange',old);return;
+  }
   function chapter(){   /* 도구 카드 주소(#card-…)처럼 구간 안을 가리키면 그 구간 */
     var i=id(),e=i&&D.getElementById(i),s=e&&e.closest('main>section');
     if(!e&&D.readyState==='loading')return CH.indexOf(i)>-1?i:/^card-(portfolio|cmve|career)$/.test(i)?'licenses':/^(card-|webdev$|tools-hub-)/.test(i)?'tools-hub':/^youtube-/.test(i)?'youtube':'home';
@@ -279,17 +283,18 @@ nav a[aria-current]{box-shadow:inset 0 -3px var(--y)}main:focus,main>section:foc
     else if(e&&e.id===c&&(m=e.querySelector('.bar [data-f=all]')))m.click();
   }
   D.addEventListener('DOMContentLoaded',function(){var c=show();pick(D.getElementById(id()),c)});
-  addEventListener('popstate',function(){clearTimeout(tm);show()});   /* 뒤로 · 앞으로: 브라우저가 자리를 되돌리기 전에 구간을 먼저 바꿈 */
+  addEventListener('popstate',function(){clearTimeout(tm);clearTimeout(mv);mv=setTimeout(function(){mv=0},300);show()});   /* 뒤로 · 앞으로: 브라우저가 자리를 되돌리기 전에 구간을 먼저 바꿈 */
   /* 보던 자리를 방문 기록에 적어 두었다가 뒤로 · 앞으로 때 그 자리로 */
-  function keep(){clearTimeout(tm);try{history.replaceState(Object.assign({},history.state,{mmY:Math.round(scrollY),mmF:{tl:on('tl').dataset.f,vl:on('vl').dataset.f}}),'')}catch(e){}}   /* 막히면 자리만 못 되돌림 */
+  function keep(){clearTimeout(tm);if(mv)return;try{history.replaceState(Object.assign({},history.state,{mmY:Math.round(scrollY),mmF:{tl:on('tl').dataset.f,vl:on('vl').dataset.f}}),'')}catch(e){}}   /* 막히면 자리만 못 되돌림 */
   addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(keep,200)},{passive:true});
+  addEventListener('scrollend',keep);   /* 스크롤이 끝나자마자 뒤로 가도 자리를 놓치지 않게 */
   addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]'),m=a&&a.closest('.sub');if(!a)return;keep();
     if(m)m.parentNode.classList.add('shut');
     if(a.getAttribute('href')===location.hash)pick(D.getElementById(id()),chapter())},true);
   addEventListener('click',function(e){if(e.isTrusted&&e.target.closest&&e.target.closest('.bar'))keep()});   /* 손으로 거른 공종도 적어 둠 */
   addEventListener('keydown',function(e){if(e.key==='Tab')D.querySelectorAll('.shut').forEach(function(m){m.classList.remove('shut')})});
   addEventListener('mouseover',function(e){D.querySelectorAll('.shut').forEach(function(m){if(!m.contains(e.target))m.classList.remove('shut')})});
-  addEventListener('hashchange',function(){
+  addEventListener('hashchange',function(){clearTimeout(mv);mv=0;   /* 옮기는 동안에는 자리를 적지 않음 */
     var c=show(),i=id(),e=i&&D.getElementById(i),y=history.state&&history.state.mmY,f=e&&e.tagName==='SECTION'?e:D.getElementById(c==='home'?'top':c);
     [['licModal','closeLicModal'],['advModal','closeAdvModal'],['wcImgModal','closeWcImg']].forEach(function(m){if(D.getElementById(m[0]).classList.contains('open'))window[m[1]]()});
     pick(e,c,y!=null&&history.state.mmF);
