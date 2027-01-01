@@ -3,7 +3,7 @@
    김만민 건축사 — 대성건축사사무소
    ══════════════════════════════════════════════════════ */
 
-const CACHE_VERSION = 'manmin-v5.54';   /* 2027-01-01 만화 쇼츠 21~30화 단추 · 공개된 4편 예약 표시 정리 */
+const CACHE_VERSION = 'manmin-v5.55';   /* 2027-01-01 도구 7종 카드 판 번호 · 만화 쇼츠 31 · 32화 단추 */
 /* §17-1 — 같은 origin(manminkim-eng.github.io)에 40여 개 도구 캐시가 있다. 홈페이지 캐시명은 manmin-v<숫자> 계열만이다
    (manmin-hub- · manmin-mech-portal- · manmin-arch-portal- 등 다른 도구 접두어는 제외) */
 const mmOwn = (k) => /^manmin-v\d/.test(k);
