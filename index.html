@@ -156,7 +156,7 @@ sub,sup{font-size:12px;line-height:0}.ch{margin-top:26px;color:var(--sub);font-s
 @media(min-width:761px) and (max-width:1000px){.hero-desc{max-width:21em}}
 .bs-step svg text{font-size:13px;fill:var(--sub);opacity:1}
 
-.contact-action-row>.card-btn{background:var(--ink);color:#fff}.cinfo-val a{color:var(--link);text-decoration:underline;text-underline-offset:3px}
+.contact-action-row>.btn-kakao-inquiry{background:var(--ink);color:#fff}.cinfo-val a{color:var(--link);text-decoration:underline;text-underline-offset:3px}
 /* ══ 휴대폰 글씨 — 위 규칙의 13 · 14 · 15px 를 한 단계(1px) 크게, 도구 이름 17px, 설명 글 색 진하게. 위에서 크기를 바꾸면 여기도 맞출 것 ══ */
 .co-nm,.co-addr{font-weight:700}.bs-hd{margin-bottom:17px}
 /* 줄 높이 통일: 첫 화면 표 · CM 실적 · 프로필 · 웹 도구 목록 = 한 줄 48px (화면만, 인쇄는 그대로) */
@@ -249,6 +249,8 @@ nav a[aria-current]{box-shadow:inset 0 -3px var(--y)}main:focus,main>section:foc
 #sp .b{padding:14px 18px;overflow:auto}#sp .q,#sp .f{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}#sp .f{border-top:2px solid var(--ink);padding:12px 18px}#sp button{min-height:42px;padding:8px 14px;border:1px solid var(--ink);background:none;font-weight:600;font-size:15px}#sp #spG{background:var(--ink);color:#fff;margin-left:auto}#sp button:disabled{opacity:.45}
 #sp fieldset{border:0;border-top:1px solid var(--line);margin:14px 0 0;padding:10px 0 0;min-width:0}#sp legend{float:left;width:100%;font-weight:700;font-size:15px;margin-bottom:2px}#sp .l{clear:both;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px}#sp label{display:flex;gap:9px;align-items:center;min-height:38px;font-size:15px;cursor:pointer}#sp input{width:18px;height:18px;flex:none;margin:0;accent-color:var(--ink)}
 @media(max-width:560px){#sp .l{grid-template-columns:1fr 1fr}#sp #spG{margin-left:0;flex:1}}
+/* 연락처 단추 — 휴대폰은 문의 · 명함 한 줄씩, 공유 · PDF 반씩 */
+@media screen and (max-width:760px){.contact-action-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.contact-action-row>*{width:auto;margin:0;justify-content:center;box-sizing:border-box}.contact-action-row>.btn-kakao-inquiry,.contact-action-row>.card-btn{grid-column:1/-1}.pdf-l{display:none}}
 </style>
 <style id="mm-page">@media print{@page{size:A4 portrait;margin:14mm 12mm 22mm 14mm}}</style>
 <!-- 챕터 화면(2026-12-30) — 주소의 # 값으로 보일 구간을 고름. 메뉴에 있는 구간 = 챕터, 나머지(소개 · 프로필 · 브랜드 · 연락처) = 첫 화면. 메뉴를 더하면 아래 CH 와 위 CSS 를 함께 고칠 것 -->
@@ -2793,7 +2795,7 @@ window.addEventListener('afterprint',function(){if(t0!==null){document.title=t0;
 <svg fill="currentColor" height="16" viewbox="0 0 24 24" width="16"><path d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.8 5 12 5 12 5s-4.8 0-7 .1c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.2.8C6.8 19 12 19 12 19s4.8 0 7-.1c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM9.7 14.6V8.9l5.4 2.9-5.4 2.8z"></path></svg>
               YouTube 매뉴얼 롱폼
             </a>
-<a class="wcard-yt-btn wcard-yt-comic" href="https://youtube.com/shorts/3EwJEFBYplM" data-at="2027-01-02T07:50:00+09:00" hidden rel="noopener" target="_blank">
+<a class="wcard-yt-btn wcard-yt-comic" href="https://youtube.com/shorts/3EwJEFBYplM" rel="noopener" target="_blank">
 <svg fill="currentColor" height="16" viewbox="0 0 24 24" width="16"><path d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.8 5 12 5 12 5s-4.8 0-7 .1c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.2.8C6.8 19 12 19 12 19s4.8 0 7-.1c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM9.7 14.6V8.9l5.4 2.9-5.4 2.8z"></path></svg>
               YouTube 만화 쇼츠
             </a>
@@ -4715,6 +4717,13 @@ window.addEventListener('afterprint',function(){if(t0!==null){document.title=t0;
 </div>
 
 <div class="contact-action-row">
+<a class="btn-kakao-inquiry" href="https://open.kakao.com/o/sLxZAemi" id="kakao-inquiry-btn" rel="noopener" target="_blank" title="카카오톡으로 1:1 문의하기">
+<svg fill="currentColor" height="20" viewbox="0 0 24 24" width="20">
+<path d="M12 3C6.477 3 2 6.477 2 10.5c0 2.583 1.574 4.865 3.969 6.242L5 20l4.188-2.156A12.3 12.3 0 0012 18c5.523 0 10-3.477 10-7.5S17.523 3 12 3z"></path>
+</svg>
+            카카오톡 1:1 문의
+          </a>
+
 <a class="card-btn" href="https://manminkim-eng.github.io/name-card/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18v14H3zM7 10h5M7 14h4M16 9.5a1.6 1.6 0 1 0 .01 0M13.8 15.5c.5-1.6 3.9-1.6 4.4 0"/></svg>모바일 명함 · 연락처 저장</a>
 
 <button class="btn-kakao-share" onclick="shareKakao()" title="홈페이지 주소를 복사하여 카카오톡으로 공유">
@@ -4724,21 +4733,14 @@ window.addEventListener('afterprint',function(){if(t0!==null){document.title=t0;
             카카오톡 공유
           </button>
 
-<a class="btn-kakao-inquiry" href="https://open.kakao.com/o/sLxZAemi" id="kakao-inquiry-btn" rel="noopener" target="_blank" title="카카오톡으로 1:1 문의하기">
-<svg fill="currentColor" height="20" viewbox="0 0 24 24" width="20">
-<path d="M12 3C6.477 3 2 6.477 2 10.5c0 2.583 1.574 4.865 3.969 6.242L5 20l4.188-2.156A12.3 12.3 0 0012 18c5.523 0 10-3.477 10-7.5S17.523 3 12 3z"></path>
-</svg>
-            카카오톡 1:1 문의
-          </a>
-
 <button aria-label="이 페이지를 PDF로 출력" class="btn-pdf-print" onclick="printPortfolio()" title="구간과 용지 방향을 골라 A4 PDF로 저장 / 인쇄">
 <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M6 9V2h12v7"></path><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect height="8" width="12" x="6" y="14"></rect></svg>
-            포트폴리오 PDF 출력
+            <span><span class="pdf-l">포트폴리오 </span>PDF 출력</span>
           </button>
 </div>
 <div>
-          카카오톡 공유 — 주소 복사 후 카톡 채팅창에 붙여넣기<br/>
           1:1 문의 — 카카오 오픈채팅으로 기술 자문·설계 협업 문의<br/>
+          카카오톡 공유 — 주소 복사 후 카톡 채팅창에 붙여넣기<br/>
           PDF 출력 — 전체나 고른 구간을 A4 세로 · 가로로 저장 (인쇄 창에서 「머리글과 바닥글」 해제)</div>
 
 <a class="btn-naver-blog" href="https://blog.naver.com/manmin72" rel="noopener" target="_blank" title="MANMIN 네이버 블로그 — 건축·토목·기계설비 실무 정보">
@@ -4762,7 +4764,7 @@ window.addEventListener('afterprint',function(){if(t0!==null){document.title=t0;
 </section>
 </main>
 <footer>
-<span class="foot-l">© 2026 김만민 건축사 / (주)대성건축사사무소<span class="foot-x"> — All rights reserved <span class="foot-ver">MANMIN PORTAL v3.0</span></span></span>
+<span class="foot-l">© 2027 김만민 건축사 / (주)대성건축사사무소<span class="foot-x"> — All rights reserved <span class="foot-ver">MANMIN PORTAL v3.0</span></span></span>
 <span class="foot-r">건축사 면허 <span class="acc">#20072</span> · 익산시 건축위원회 위원</span>
 </footer>
 
